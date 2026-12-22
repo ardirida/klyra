@@ -1,0 +1,100 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * Modello della configurazione. In produzione lo scrive install.php; qui serve alla sandbox locale.
+ * I segnaposto non passano la convalida, di proposito. L'elenco autorevole è src/Core/ConfigSchema.php.
+ *
+ * @return array<string, mixed>
+ */
+
+return [
+    // L'utente dell'applicazione, che legge e scrive righe e nient'altro.
+    'db.host' => 'localhost',
+    'db.port' => 3306,
+    'db.name' => '',
+    'db.user' => '',
+    'db.password' => '',
+
+    'db.timeout_seconds' => 5,
+
+    // Il database da cui si legge, se è un altro; vuoto se la macchina è una.
+    'db.read_host' => '',
+    'db.read_port' => 0,
+
+    // https, tranne verso l'anello locale.
+    'app.base_url' => 'https://esempio.it',
+
+    // Minuscoli, senza porta: un Host diverso riceve 400.
+    'app.allowed_hosts' => ['esempio.it', 'www.esempio.it'],
+
+    'app.allowed_proxies' => [],
+
+    'app.max_time_seconds' => 30,
+
+    // Uguale a pm.max_children del pool.
+    'app.workers' => 8,
+
+    // Marcatori di funzionalità: valori e scadenze in src/Core/Features.php.
+
+    'app.open_registrations' => false,
+
+    // 'zz' è l'italiano riflesso, solo per provare la disposizione.
+    'app.language' => 'it',
+
+    'app.development' => false,
+
+    // Interruttori di continuità: spenti, le funzioni rispondono 404 senza un rilascio.
+    'app.import_enabled' => true,
+    'app.invitations_enabled' => true,
+    'app.projections_enabled' => true,
+    'app.mail_enabled' => true,
+
+    // Se la pulizia cancella davvero le righe scadute, oppure le conta soltanto.
+    'app.retention_enforced' => true,
+
+    // Il deposito condiviso in memoria; vuoto vuol dire nessun deposito.
+    'cache.shared_host' => '',
+    'cache.shared_port' => 0,
+    'cache.shared_timeout_seconds' => 1,
+    'cache.shared_password' => '',
+
+    'cache.shared_prefix' => '',
+
+    // Sorteggiati dall'installazione, mai riusati.
+    'security.encryption_key' => '',
+    'security.trigger_secret' => '',
+
+    'security.retired_keys' => [],
+
+    // I minimi ammessi: si alzano, non si abbassano.
+    'security.argon2_memory_kib' => 65536,
+    'security.argon2_iterations' => 4,
+    'security.argon2_parallelism' => 1,
+
+    // Il bersaglio per i tentativi su un indirizzo sconosciuto, con gli stessi parametri:
+    //
+    //   password_hash(bin2hex(random_bytes(32)), PASSWORD_ARGON2ID, [
+    //       'memory_cost' => 65536, 'time_cost' => 4, 'threads' => 1,
+    //   ])
+    'security.decoy_password_hash' => '',
+
+    // Il pepe e quello di prima della rotazione.
+    'security.password_pepper' => '',
+    'security.password_pepper_previous' => '',
+
+    'email.sender' => 'no-reply@esempio.it',
+
+    'privacy.contact' => 'privacy@esempio.it',
+
+    // I dati di chi gestisce il servizio; una chiave vuota toglie la sua riga.
+    'operator.name' => '',
+    'operator.address' => '',
+    'operator.vat_id' => '',
+    'operator.tax_code' => '',
+    'operator.rea' => '',
+    'operator.share_capital' => '',
+    'operator.pec' => '',
+
+    'ops.alert_email' => '',
+];

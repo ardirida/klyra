@@ -1,0 +1,5 @@
+# Il canale per segnalare una vulnerabilità di Klyra, nella forma dell'RFC 9116.
+
+Contact: mailto:security@k-lyra.it
+Canonical: https://k-lyra.it/.well-known/security.txt
+Expires: 2027-09-01T00:00:00Z

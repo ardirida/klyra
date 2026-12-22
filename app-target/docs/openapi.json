@@ -1,0 +1,475 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "API pubblica",
+        "version": "v1",
+        "description": "Generato dal contratto: la tabella delle rotte e gli schemi delle risposte. Una modifica incompatibile nasce su una versione nuova; la vecchia resta in servizio per 180 giorni dopo."
+    },
+    "paths": {
+        "/api/v1": {
+            "get": {
+                "summary": "Il documento di scoperta: le versioni attive, gli ambiti e gli indirizzi.",
+                "security": [
+                    {
+                        "chiave": []
+                    }
+                ],
+                "x-klyra-scope": "",
+                "responses": {
+                    "200": {
+                        "description": "Il documento di scoperta: le versioni attive, gli ambiti e gli indirizzi.",
+                        "headers": {
+                            "X-Klyra-Api-Version": {
+                                "description": "La versione dell'API che ha servito la risposta.",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Un errore, nella forma comune a ogni risposta di dati.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Errore"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/conti": {
+            "get": {
+                "summary": "I conti in servizio dello spazio, con il saldo di ciascuno.",
+                "security": [
+                    {
+                        "chiave": []
+                    }
+                ],
+                "x-klyra-scope": "accounts:read",
+                "responses": {
+                    "200": {
+                        "description": "I conti in servizio dello spazio, con il saldo di ciascuno.",
+                        "headers": {
+                            "X-Klyra-Api-Version": {
+                                "description": "La versione dell'API che ha servito la risposta.",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "version",
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "version": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string",
+                                                        "description": "l'identificativo pubblico del conto"
+                                                    },
+                                                    "name": {
+                                                        "type": "string",
+                                                        "description": "il nome del conto"
+                                                    },
+                                                    "type": {
+                                                        "type": "string",
+                                                        "description": "il tipo di conto"
+                                                    },
+                                                    "liquid": {
+                                                        "type": "boolean",
+                                                        "description": "se il saldo è denaro subito disponibile"
+                                                    },
+                                                    "balance": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "amount": {
+                                                                "type": "integer",
+                                                                "description": "il saldo in centesimi"
+                                                            },
+                                                            "currency": {
+                                                                "type": "string",
+                                                                "description": "la moneta del conto, tre lettere"
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Un errore, nella forma comune a ogni risposta di dati.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Errore"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/movimenti": {
+            "get": {
+                "summary": "Le entrate e le uscite ricorrenti dello spazio.",
+                "security": [
+                    {
+                        "chiave": []
+                    }
+                ],
+                "x-klyra-scope": "movements:read",
+                "responses": {
+                    "200": {
+                        "description": "Le entrate e le uscite ricorrenti dello spazio.",
+                        "headers": {
+                            "X-Klyra-Api-Version": {
+                                "description": "La versione dell'API che ha servito la risposta.",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "version",
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "version": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string",
+                                                        "description": "l'identificativo pubblico del movimento"
+                                                    },
+                                                    "name": {
+                                                        "type": "string",
+                                                        "description": "il nome del movimento"
+                                                    },
+                                                    "direction": {
+                                                        "type": "string",
+                                                        "description": "il verso: «in» per un'entrata, «out» per un'uscita"
+                                                    },
+                                                    "amount": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "amount": {
+                                                                "type": "integer",
+                                                                "description": "l'importo in centesimi"
+                                                            },
+                                                            "currency": {
+                                                                "type": "string",
+                                                                "description": "la moneta dello spazio, tre lettere"
+                                                            }
+                                                        }
+                                                    },
+                                                    "frequency": {
+                                                        "type": "string",
+                                                        "description": "ogni quanto il movimento torna: «monthly», «bimonthly», «quarterly», «biannual», «annual» o «biennial»; l'elenco può crescere, e un valore che il client non conosce non è un errore"
+                                                    },
+                                                    "category": {
+                                                        "type": "string",
+                                                        "description": "il codice della categoria"
+                                                    },
+                                                    "essential": {
+                                                        "type": "boolean",
+                                                        "description": "se è una spesa a cui non si può rinunciare"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Un errore, nella forma comune a ogni risposta di dati.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Errore"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/obiettivi": {
+            "get": {
+                "summary": "Gli obiettivi dello spazio, con la cifra da raggiungere.",
+                "security": [
+                    {
+                        "chiave": []
+                    }
+                ],
+                "x-klyra-scope": "goals:read",
+                "responses": {
+                    "200": {
+                        "description": "Gli obiettivi dello spazio, con la cifra da raggiungere.",
+                        "headers": {
+                            "X-Klyra-Api-Version": {
+                                "description": "La versione dell'API che ha servito la risposta.",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "version",
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "version": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string",
+                                                        "description": "l'identificativo pubblico dell'obiettivo"
+                                                    },
+                                                    "name": {
+                                                        "type": "string",
+                                                        "description": "il nome dell'obiettivo"
+                                                    },
+                                                    "target": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "amount": {
+                                                                "type": "integer",
+                                                                "description": "la cifra da raggiungere in centesimi"
+                                                            },
+                                                            "currency": {
+                                                                "type": "string",
+                                                                "description": "la moneta, tre lettere"
+                                                            }
+                                                        }
+                                                    },
+                                                    "due": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ],
+                                                        "description": "la data entro cui, oppure nullo se non c'è"
+                                                    },
+                                                    "status": {
+                                                        "type": "string",
+                                                        "description": "lo stato dell'obiettivo"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Un errore, nella forma comune a ogni risposta di dati.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Errore"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/spese": {
+            "get": {
+                "summary": "Le sole uscite ricorrenti. In via di dismissione: l'elenco intero porta già il verso.",
+                "security": [
+                    {
+                        "chiave": []
+                    }
+                ],
+                "x-klyra-scope": "movements:read",
+                "responses": {
+                    "200": {
+                        "description": "Le sole uscite ricorrenti. In via di dismissione: l'elenco intero porta già il verso.",
+                        "headers": {
+                            "X-Klyra-Api-Version": {
+                                "description": "La versione dell'API che ha servito la risposta.",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            },
+                            "Deprecation": {
+                                "description": "Vale true: l'indirizzo è in via di dismissione.",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            },
+                            "Sunset": {
+                                "description": "La data in cui l'indirizzo smette di rispondere, il 2026-12-31, nella forma delle date HTTP.",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "version",
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "version": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string",
+                                                        "description": "l'identificativo pubblico del movimento"
+                                                    },
+                                                    "name": {
+                                                        "type": "string",
+                                                        "description": "il nome del movimento"
+                                                    },
+                                                    "direction": {
+                                                        "type": "string",
+                                                        "description": "il verso: «in» per un'entrata, «out» per un'uscita"
+                                                    },
+                                                    "amount": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "amount": {
+                                                                "type": "integer",
+                                                                "description": "l'importo in centesimi"
+                                                            },
+                                                            "currency": {
+                                                                "type": "string",
+                                                                "description": "la moneta dello spazio, tre lettere"
+                                                            }
+                                                        }
+                                                    },
+                                                    "frequency": {
+                                                        "type": "string",
+                                                        "description": "ogni quanto il movimento torna: «monthly», «bimonthly», «quarterly», «biannual», «annual» o «biennial»; l'elenco può crescere, e un valore che il client non conosce non è un errore"
+                                                    },
+                                                    "category": {
+                                                        "type": "string",
+                                                        "description": "il codice della categoria"
+                                                    },
+                                                    "essential": {
+                                                        "type": "boolean",
+                                                        "description": "se è una spesa a cui non si può rinunciare"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Un errore, nella forma comune a ogni risposta di dati.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Errore"
+                                }
+                            }
+                        }
+                    }
+                },
+                "deprecated": true
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "chiave": {
+                "type": "http",
+                "scheme": "bearer",
+                "description": "Una chiave dell'API, creata dalle impostazioni e presentata nell'intestazione Authorization. Vale solo per il proprio ambito e fino alla propria scadenza."
+            }
+        },
+        "schemas": {
+            "Errore": {
+                "type": "object",
+                "required": [
+                    "status",
+                    "error",
+                    "title",
+                    "text",
+                    "reference"
+                ],
+                "properties": {
+                    "status": {
+                        "type": "integer"
+                    },
+                    "error": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "text": {
+                        "type": "string"
+                    },
+                    "reference": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "retry_after": {
+                        "type": "integer"
+                    }
+                }
+            }
+        }
+    }
+}

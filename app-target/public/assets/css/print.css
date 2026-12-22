@@ -1,0 +1,219 @@
+/*
+ * La carta: le regole che valgono quando la pagina esce da una stampante.
+ *
+ * Arrivano dopo il foglio comune, e a pari forza vincono. La carta è sempre
+ * chiara, anche con il tema scuro: spariscono le ombre, il vetro, la luce e la
+ * grana, e tutto quello che serve a muoversi o ad agire. Resta il contenuto.
+ *
+ * Una riga di tabella non si spezza fra due pagine, l'intestazione si ripete su
+ * ogni foglio e un titolo non resta solo in fondo. I collegamenti nel contenuto
+ * stampano il proprio indirizzo.
+ */
+
+@media print {
+    /* I margini li dichiara il prodotto e non la stampante: quelli predefiniti cambiano
+       da un browser all'altro, e con essi la larghezza utile. Un po' più di respiro sopra
+       e sotto, dove la stampante perde comunque qualcosa. */
+    @page {
+        margin: 1.4cm 1.1cm;
+    }
+
+    /* La carta dichiara il proprio schema anche a chi ha scelto il tema scuro, e toglie
+       quello che sullo schermo dà profondità: il selettore con l'attributo pareggia
+       quello delle preferenze, e a parità vince questo. */
+    :root,
+    :root[data-theme] {
+        color-scheme: only light;
+
+        --k-bg: var(--k-surface);
+        --k-aurora: none;
+        --k-grana-o: 0;
+        --k-glass-bg: var(--k-surface);
+        --k-glass-bg-2: var(--k-surface);
+        --k-glass-blur: 0px;
+        --k-glass-blur-2: 0px;
+        --k-shadow-1: none;
+        --k-shadow-2: none;
+        --k-shadow-float: none;
+        --k-shadow-btn: none;
+        --k-halo: none;
+    }
+
+    /* La pagina è alta quanto il suo contenuto e non la finestra: la stampante decide dove tagliarla. */
+    html,
+    body {
+        background: var(--k-surface);
+    }
+
+    /* Quello che serve a muoversi e ad agire non si stampa: il salto, le barre, le comparse,
+       le finestre, gli esiti, la tavolozza dei comandi, i comandi e i moduli. Nessuno fa
+       niente su un foglio. */
+    .k-salta,
+    .k-laterale,
+    .k-alta,
+    .k-barra-comando,
+    .k-comparsa,
+    .k-finestra,
+    .k-esiti,
+    .k-agg,
+    .k-b,
+    .wf-regions,
+    .wf-palette,
+    .wf-share,
+    .wf-form {
+        display: none;
+    }
+
+    /* Il guscio smette di essere una griglia con la barra di lato: una colonna sola, al
+       margine della pagina. La luce e la grana, ferme rispetto alla finestra, si tolgono. */
+    .k-guscio {
+        display: block;
+        min-height: 0;
+        padding: 0;
+    }
+
+    .k-fondo::after {
+        content: none;
+    }
+
+    /* Il contenuto prende il foglio intero: la misura di lettura serve su uno schermo largo
+       e su una pagina già stretta lascerebbe un margine dentro il margine. */
+    .k-contenuto,
+    .k-contenuto-coda {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Quello che sullo schermo entra in scena quando lo si raggiunge, sulla carta c'è già: la
+       stampa non scorre, e ciò che non è entrato uscirebbe vuoto. */
+    .k-sale,
+    .k-enter,
+    .k-draw,
+    .k-band,
+    .k-grow,
+    .k-draw-x {
+        opacity: 1;
+        transform: none;
+        stroke-dashoffset: 0;
+        animation: none;
+        transition: none;
+    }
+
+    /* Niente ritaglia né scorre dentro il proprio riquadro: sulla carta ciò che sporge non
+       scorre e si perde. */
+    .k-scheda,
+    .k-ge-tab-num {
+        overflow: visible;
+    }
+
+    /* La scheda perde il proprio riquadro: su carta il fondo non si stampa e resterebbero
+       una curva e un'ombra intorno a niente. */
+    .k-scheda {
+        border: 0;
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+        padding-inline: 0;
+    }
+
+    /* Le schede della composizione non dividono più una griglia comune: ogni scheda è alta
+       quanto il suo contenuto, una dopo l'altra. */
+    .k-bento {
+        display: block;
+    }
+
+    /* La scheda madre è una superficie del colore della marca con lettere bianche: dove la
+       stampante non stampa i fondi resta bianco su bianco. Sulla carta è un riquadro come gli
+       altri, con l'inchiostro sulle lettere e un filetto intorno. */
+    .k-madre {
+        --k-brand-ink: var(--k-ink);
+        --k-brand-ink-2: var(--k-ink-2);
+        --k-on-brand-soft: var(--k-line);
+
+        border: 1px solid var(--k-line-strong);
+        background: none;
+        color: var(--k-ink);
+    }
+
+    .k-scheda:not(:has(table)),
+    .k-madre,
+    .k-ind {
+        break-inside: avoid;
+    }
+
+    /* Un titolo non resta da solo in fondo a una pagina: sta sullo stesso foglio di ciò che annuncia. */
+    .k-scheda :is(h2, h3),
+    caption {
+        break-after: avoid;
+    }
+
+    /* La tabella torna incolonnata a qualunque larghezza: il foglio è più stretto della
+       soglia sotto cui lo schermo la dispone a schede. */
+    .k-tab-carte {
+        display: table;
+    }
+
+    .k-tab-carte thead {
+        display: table-header-group;
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        clip-path: none;
+    }
+
+    .k-tab-carte tbody {
+        display: table-row-group;
+    }
+
+    .k-tab-carte tr {
+        display: table-row;
+        padding: 0;
+        border: 0;
+    }
+
+    .k-tab-carte :is(td, th[scope="row"]) {
+        display: table-cell;
+    }
+
+    .k-tab-carte :is(td, th[scope="row"])::before {
+        content: none;
+    }
+
+    /* L'intestazione di riga non resta ferma: su carta non si scorre di lato, e una cella
+       ferma si sovrapporrebbe a quello che le passa sotto. */
+    .k-ge-tab-num :is(td, th[scope="row"]):first-child {
+        position: static;
+    }
+
+    /* Il gruppo di intestazione si ripete in cima a ogni foglio su cui la tabella continua,
+       e la riga non si spezza fra due fogli. */
+    .k-tab thead {
+        display: table-header-group;
+    }
+
+    .k-tab tfoot {
+        display: table-footer-group;
+    }
+
+    .k-tab tr {
+        break-inside: avoid;
+    }
+
+    /* Un grafico è fatto di superfici colorate: stampato senza fondi sarebbe un riquadro
+       vuoto. È l'unico posto in cui si chiede di stampare un fondo, perché lì il fondo è il dato. */
+    svg[role="img"] {
+        break-inside: avoid;
+        print-color-adjust: exact;
+    }
+
+    /* Un collegamento su carta non si segue: il suo indirizzo si stampa accanto al testo, in
+       piccolo e a capo dove serve. Non dentro una tabella, dove il collegamento è la riga stessa. */
+    .k-contenuto a[href]:not(table a)::after {
+        content: " <" attr(href) ">";
+        color: var(--k-ink-2);
+        font-size: var(--k-a-xs);
+        overflow-wrap: anywhere;
+    }
+}

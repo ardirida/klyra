@@ -1,0 +1,5 @@
+# Cache e log dell'applicazione. I log contengono identificativi di utente e
+# di correlazione, la cache contiene risultati calcolati sui dati reali:
+# nessuno dei due è contenuto pubblico. Non è servito dal web server in nessun
+# caso.
+Require all denied

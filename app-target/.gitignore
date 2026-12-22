@@ -1,0 +1,34 @@
+# La configurazione, con i segreti: nasce dall'installazione e resta sulla macchina.
+/config/*.php
+/config/*.sealed
+/config/seal.key
+/config/manutenzione
+
+# La pagina che installa, copiata nella radice servita per il tempo di usarla.
+/public/install.php
+
+# Registri, cache e lucchetti: le cartelle si versionano vuote, il contenuto no.
+/var/log/*
+/var/cache/*
+/var/run/*
+!/var/log/.gitkeep
+!/var/cache/.gitkeep
+!/var/run/.gitkeep
+
+# Il manifesto della versione, scritto da chi rilascia.
+/public/version.txt
+
+# Le copie del marchio e dei caratteri: le scrive php tools/marchio.php --genera da brand/.
+/public/assets/font/*.woff2
+/src/View/brand/logo-full.svg
+/public/favicon.svg
+/public/favicon.ico
+/public/apple-touch-icon.png
+/public/assets/img/icon-192.png
+/public/assets/img/icon-512.png
+/public/assets/img/icon-maskable-512.png
+/public/assets/img/icon-monochrome.svg
+/public/logo-on-light.png
+/public/logo-on-dark.png
+/public/assets/img/grain.svg
+/public/assets/img/share-card.png

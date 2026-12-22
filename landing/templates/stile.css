@@ -1,0 +1,13 @@
+/*
+ * Il foglio della vetrina, da cui si compila quello servito. Prende il sistema visivo del
+ * prodotto dalla sua sorgente e ne tiene soltanto le regole che i modelli, le pagine legali e gli script nominano.
+ */
+@import "tailwindcss" source(none);
+@source "./";
+@source not "./*.css";
+@source "../public/assets/js";
+@source "../../app-target/src/View/legal";
+@import "tw-animate-css";
+@import "../../app-target/src/View/style/caratteri.css";
+@import "../../app-target/src/View/style/klyra.css";
+@import "../../app-target/src/View/style/prodotto.css";

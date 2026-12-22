@@ -1,0 +1,358 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 2,
+  "metadata": {
+    "timestamp": "2026-09-30T17:06:07+02:00",
+    "component": {
+      "type": "application",
+      "bom-ref": "klyra",
+      "name": "klyra",
+      "description": "Applicazione Klyra (app-target). La revisione in servizio sta nella prima riga di version.txt accanto alla cartella servita (src/Core/Release.php); questa distinta elenca i materiali di terze parti spediti con ogni versione e viaggia dentro vendor/ in ogni cartella di versione composta da tools/pacchetto.php."
+    },
+    "properties": [
+      {
+        "name": "klyra:verifica",
+        "value": "cd app-target && jq -r '.components[] | .hashes[0].content + \"  \" + .evidence.occurrences[0].location' vendor/sbom.cdx.json | sha256sum -c"
+      },
+      {
+        "name": "klyra:aggiornamento",
+        "value": "chi sostituisce un materiale aggiorna la voce (version, hashes, licenses) nello stesso commit e incrementa version di questa distinta"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "file",
+      "bom-ref": "font-instrument-sans-latin-wght-normal",
+      "name": "Instrument Sans",
+      "version": "1.000",
+      "description": "Font autoospitato in woff2, variabile da 400 a 700, sottoinsieme latino; versione letta dalla tabella name del file, id 5: Version 1.000;gftools[0.9.28]",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1",
+            "url": "https://scripts.sil.org/OFL"
+          }
+        }
+      ],
+      "copyright": "Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/Instrument/instrument-sans"
+        },
+        {
+          "type": "distribution",
+          "url": "https://www.npmjs.com/package/@fontsource-variable/instrument-sans"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "public/assets/font/instrument-sans-latin-wght-normal.woff2"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "klyra:sorgente",
+          "value": "brand/font/instrument-sans-latin-wght-normal.woff2"
+        },
+        {
+          "name": "klyra:usato-da",
+          "value": "public/assets/css/app.css (@font-face), src/View/partials/critical.css, src/View/Asset.php, src/View/partials/head.php (precaricato)"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "font-instrument-sans-latin-ext-wght-normal",
+      "name": "Instrument Sans",
+      "version": "1.000",
+      "description": "Font autoospitato in woff2, variabile da 400 a 700, sottoinsieme latino esteso; versione letta dalla tabella name del file, id 5: Version 1.000;gftools[0.9.28]",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1",
+            "url": "https://scripts.sil.org/OFL"
+          }
+        }
+      ],
+      "copyright": "Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/Instrument/instrument-sans"
+        },
+        {
+          "type": "distribution",
+          "url": "https://www.npmjs.com/package/@fontsource-variable/instrument-sans"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "public/assets/font/instrument-sans-latin-ext-wght-normal.woff2"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "klyra:sorgente",
+          "value": "brand/font/instrument-sans-latin-ext-wght-normal.woff2"
+        },
+        {
+          "name": "klyra:usato-da",
+          "value": "public/assets/css/app.css (@font-face), src/View/partials/critical.css, src/View/Asset.php"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "font-instrument-serif-latin-400-italic",
+      "name": "Instrument Serif Italic",
+      "version": "1.000",
+      "description": "Font autoospitato in woff2, peso 400, sottoinsieme latino; versione letta dalla tabella name del file, id 5: Version 1.000; ttfautohint (v1.8.4.7-5d5b);gftools[0.9.27]",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5a51946dfffa82972bc98745359c46761515641fda557c25116459a9f83da4a7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1",
+            "url": "https://scripts.sil.org/OFL"
+          }
+        }
+      ],
+      "copyright": "Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/Instrument/instrument-serif"
+        },
+        {
+          "type": "distribution",
+          "url": "https://www.npmjs.com/package/@fontsource/instrument-serif"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "public/assets/font/instrument-serif-latin-400-italic.woff2"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "klyra:sorgente",
+          "value": "brand/font/instrument-serif-latin-400-italic.woff2"
+        },
+        {
+          "name": "klyra:usato-da",
+          "value": "public/assets/css/app.css (@font-face), src/View/partials/critical.css, src/View/Asset.php"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "font-instrument-serif-latin-ext-400-italic",
+      "name": "Instrument Serif Italic",
+      "version": "1.000",
+      "description": "Font autoospitato in woff2, peso 400, sottoinsieme latino esteso; versione letta dalla tabella name del file, id 5: Version 1.000; ttfautohint (v1.8.4.7-5d5b);gftools[0.9.27]",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d0014821252a8a770bf7551641572f239a8ede83d75652d84fef0c3627751baf"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1",
+            "url": "https://scripts.sil.org/OFL"
+          }
+        }
+      ],
+      "copyright": "Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/Instrument/instrument-serif"
+        },
+        {
+          "type": "distribution",
+          "url": "https://www.npmjs.com/package/@fontsource/instrument-serif"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "public/assets/font/instrument-serif-latin-ext-400-italic.woff2"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "klyra:sorgente",
+          "value": "brand/font/instrument-serif-latin-ext-400-italic.woff2"
+        },
+        {
+          "name": "klyra:usato-da",
+          "value": "public/assets/css/app.css (@font-face), src/View/partials/critical.css, src/View/Asset.php"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "font-geist-mono-latin-wght-normal",
+      "name": "Geist Mono",
+      "version": "1.701",
+      "description": "Font autoospitato in woff2, variabile da 400 a 900, sottoinsieme latino, con l'asse dei pesi ristretto da fontTools.varLib.instancer 4.63.0; versione letta dalla tabella name del file, id 5: Version 1.701",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "112c00b2c97f21d964ef2680053d7f974e512b5653728ace0a4a399773b11771"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1",
+            "url": "https://openfontlicense.org"
+          }
+        }
+      ],
+      "copyright": "Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git)",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/vercel/geist-font"
+        },
+        {
+          "type": "distribution",
+          "url": "https://www.npmjs.com/package/@fontsource-variable/geist-mono"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "public/assets/font/geist-mono-latin-wght-normal.woff2"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "klyra:sorgente",
+          "value": "brand/font/geist-mono-latin-wght-normal.woff2"
+        },
+        {
+          "name": "klyra:usato-da",
+          "value": "public/assets/css/app.css (@font-face), src/View/partials/critical.css, src/View/Asset.php, src/View/partials/head.php (precaricato)"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "font-geist-mono-latin-ext-wght-normal",
+      "name": "Geist Mono",
+      "version": "1.701",
+      "description": "Font autoospitato in woff2, variabile da 400 a 900, sottoinsieme latino esteso, con l'asse dei pesi ristretto da fontTools.varLib.instancer 4.63.0; versione letta dalla tabella name del file, id 5: Version 1.701",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fbae312658c3f2638e8e37c5db2a6062e653e7e9af4f74ed469b04584335b293"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1",
+            "url": "https://openfontlicense.org"
+          }
+        }
+      ],
+      "copyright": "Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git)",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/vercel/geist-font"
+        },
+        {
+          "type": "distribution",
+          "url": "https://www.npmjs.com/package/@fontsource-variable/geist-mono"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "public/assets/font/geist-mono-latin-ext-wght-normal.woff2"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "klyra:sorgente",
+          "value": "brand/font/geist-mono-latin-ext-wght-normal.woff2"
+        },
+        {
+          "name": "klyra:usato-da",
+          "value": "public/assets/css/app.css (@font-face), src/View/partials/critical.css, src/View/Asset.php"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "data-common-passwords",
+      "name": "common-passwords",
+      "version": "f6e0c2e9 (2026-09-05, 10000 righe)",
+      "description": "Elenco delle password diffuse rifiutate alla scelta della password: testo ASCII, una password per riga, letto da src/Security/CommonPasswords.php. Composto in questo repository (commit f6e0c2e9), nessuna sorgente pubblicata.",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f394fca89d7bb5dfc8c9e713ca873688c41f2d9b59f0a8aab5be79b5b3c638a4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "propria del progetto: composto in questo repository, nessun materiale di terzi"
+          }
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "vendor/common-passwords.txt"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "klyra:sorgente",
+          "value": "app-target/vendor/common-passwords.txt (tracciato dalla revisione)"
+        },
+        {
+          "name": "klyra:usato-da",
+          "value": "src/Security/CommonPasswords.php"
+        }
+      ]
+    }
+  ]
+}

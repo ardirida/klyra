@@ -1,0 +1,4 @@
+# I file SQL delle migrazioni descrivono lo schema per intero: servirli
+# significherebbe consegnare la mappa del database. Le applicano la pagina
+# d'installazione e bin/migrate.php, mai una richiesta a questi file.
+Require all denied

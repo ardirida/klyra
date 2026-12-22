@@ -1,0 +1,749 @@
+/* Quello che il prodotto aggiunge al sistema visivo senza cambiarne l'aspetto. */
+
+/* Il contrasto alto chiesto al sistema vale come quello scelto nelle impostazioni. */
+:root[data-contrast="high"]:not([data-theme="dark"]) { --k-line-strong: oklch(20.8% 0.042 265.755 / .45); }
+@media (prefers-contrast: more) {
+  :root:not([data-theme="dark"]) { --k-ink-2: oklch(27.9% 0.041 260.031); --k-line: oklch(20.8% 0.042 265.755 / .2); --k-line-strong: oklch(20.8% 0.042 265.755 / .45); --k-glass-bg: var(--k-surface); --k-glass-blur: 0px; }
+}
+@media screen and (prefers-contrast: more) {
+  :root[data-theme="dark"] { --k-ink-2: oklch(87% 0.01 258); --k-line: oklch(100% 0 0 / .2); --k-line-strong: oklch(100% 0 0 / .35); --k-glass-bg: var(--k-surface); --k-glass-blur: 0px; }
+}
+@media screen and (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"], [data-theme="dark"]) { --k-ink-2: oklch(87% 0.01 258); --k-line: oklch(100% 0 0 / .2); --k-line-strong: oklch(100% 0 0 / .35); --k-glass-bg: var(--k-surface); --k-glass-blur: 0px; }
+}
+
+/* Il contrasto alto porta ogni testo oltre sette a uno. */
+:root { --k-danger-pieno: var(--k-danger); }
+:root[data-contrast="high"]:not([data-theme="dark"]) { --k-ink-3: oklch(27.9% 0.041 260.031); --k-brand-text: oklch(39.8% 0.195 277.366); --k-up: oklch(37.8% 0.077 168.94); --k-down: oklch(45.5% 0.188 13.697); --k-danger: oklch(45.5% 0.188 13.697); --k-danger-pieno: oklch(45.5% 0.188 13.697); --k-danger-hover: oklch(41% 0.159 10.272); --brand: oklch(45.7% 0.24 277.023); --k-brand-hover: oklch(39.8% 0.195 277.366); --k-brand-ink-2: oklch(100% 0 0); --k-mother-bg: var(--brand); --k-grad-words: linear-gradient(var(--k-brand-text), var(--k-brand-text)); --k-glass-bg-2: var(--k-surface); --k-glass-blur-2: 0px; --k-grana-o: 0; --k-aurora: none; }
+@media screen {
+  :root[data-contrast="high"][data-theme="dark"] { --k-ink-3: oklch(87% 0.01 258); --k-brand-text: oklch(87% 0.065 274.039); --k-up: oklch(84.5% 0.143 164.978); --k-down: oklch(81% 0.117 11.638); --k-danger: oklch(81% 0.117 11.638); --k-danger-pieno: oklch(45.5% 0.188 13.697); --k-danger-hover: oklch(41% 0.159 10.272); --brand: oklch(45.7% 0.24 277.023); --k-brand-hover: oklch(39.8% 0.195 277.366); --k-brand-ink-2: oklch(100% 0 0); --k-mother-bg: var(--brand); --k-grad-words: linear-gradient(var(--k-brand-text), var(--k-brand-text)); --k-glass-bg-2: var(--k-surface); --k-glass-blur-2: 0px; --k-grana-o: 0; --k-aurora: none; }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root[data-contrast="high"]:not([data-theme="light"], [data-theme="dark"]) { --k-ink-3: oklch(87% 0.01 258); --k-brand-text: oklch(87% 0.065 274.039); --k-up: oklch(84.5% 0.143 164.978); --k-down: oklch(81% 0.117 11.638); --k-danger: oklch(81% 0.117 11.638); --k-danger-pieno: oklch(45.5% 0.188 13.697); --k-danger-hover: oklch(41% 0.159 10.272); --brand: oklch(45.7% 0.24 277.023); --k-brand-hover: oklch(39.8% 0.195 277.366); --k-brand-ink-2: oklch(100% 0 0); --k-mother-bg: var(--brand); --k-grad-words: linear-gradient(var(--k-brand-text), var(--k-brand-text)); --k-glass-bg-2: var(--k-surface); --k-glass-blur-2: 0px; --k-grana-o: 0; --k-aurora: none; }
+}
+@media (prefers-contrast: more) {
+  :root:not([data-theme="dark"]) { --k-ink-3: oklch(27.9% 0.041 260.031); --k-brand-text: oklch(39.8% 0.195 277.366); --k-up: oklch(37.8% 0.077 168.94); --k-down: oklch(45.5% 0.188 13.697); --k-danger: oklch(45.5% 0.188 13.697); --k-danger-pieno: oklch(45.5% 0.188 13.697); --k-danger-hover: oklch(41% 0.159 10.272); --brand: oklch(45.7% 0.24 277.023); --k-brand-hover: oklch(39.8% 0.195 277.366); --k-brand-ink-2: oklch(100% 0 0); --k-mother-bg: var(--brand); --k-grad-words: linear-gradient(var(--k-brand-text), var(--k-brand-text)); --k-glass-bg-2: var(--k-surface); --k-glass-blur-2: 0px; --k-grana-o: 0; --k-aurora: none; }
+}
+@media screen and (prefers-contrast: more) {
+  :root[data-theme="dark"] { --k-ink-3: oklch(87% 0.01 258); --k-brand-text: oklch(87% 0.065 274.039); --k-up: oklch(84.5% 0.143 164.978); --k-down: oklch(81% 0.117 11.638); --k-danger: oklch(81% 0.117 11.638); --k-danger-pieno: oklch(45.5% 0.188 13.697); --k-danger-hover: oklch(41% 0.159 10.272); --brand: oklch(45.7% 0.24 277.023); --k-brand-hover: oklch(39.8% 0.195 277.366); --k-brand-ink-2: oklch(100% 0 0); --k-mother-bg: var(--brand); --k-grad-words: linear-gradient(var(--k-brand-text), var(--k-brand-text)); --k-glass-bg-2: var(--k-surface); --k-glass-blur-2: 0px; --k-grana-o: 0; --k-aurora: none; }
+}
+@media screen and (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"], [data-theme="dark"]) { --k-ink-3: oklch(87% 0.01 258); --k-brand-text: oklch(87% 0.065 274.039); --k-up: oklch(84.5% 0.143 164.978); --k-down: oklch(81% 0.117 11.638); --k-danger: oklch(81% 0.117 11.638); --k-danger-pieno: oklch(45.5% 0.188 13.697); --k-danger-hover: oklch(41% 0.159 10.272); --brand: oklch(45.7% 0.24 277.023); --k-brand-hover: oklch(39.8% 0.195 277.366); --k-brand-ink-2: oklch(100% 0 0); --k-mother-bg: var(--brand); --k-grad-words: linear-gradient(var(--k-brand-text), var(--k-brand-text)); --k-glass-bg-2: var(--k-surface); --k-glass-blur-2: 0px; --k-grana-o: 0; --k-aurora: none; }
+}
+.k-b-distruttivo { background: var(--k-danger-pieno); }
+:root { --k-danger-pieno-hover: var(--k-danger-hover); --k-avviso-testo: color-mix(in oklab, var(--tinta-ambra) 60%, var(--k-ink)); --k-seg-ink: color-mix(in oklab, var(--k-ink-2) 80%, var(--k-ink)); }
+@media screen {
+  :root[data-theme="dark"] { --k-danger-pieno: oklch(45.5% 0.188 13.697); --k-danger-pieno-hover: oklch(41% 0.159 10.272); }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"], [data-theme="dark"]) { --k-danger-pieno: oklch(45.5% 0.188 13.697); --k-danger-pieno-hover: oklch(41% 0.159 10.272); }
+}
+:root[data-contrast="high"] :is(dialog, [popover])::backdrop, :root[data-contrast="high"] .k-fuori-carta { -webkit-backdrop-filter: none; backdrop-filter: none; }
+:root[data-contrast="high"] .k-fuori-carta { background: var(--k-surface); }
+@media (prefers-contrast: more) {
+  :is(dialog, [popover])::backdrop, .k-fuori-carta { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .k-fuori-carta { background: var(--k-surface); }
+}
+
+/* La tela del documento: la radice porta lo sfondo del tema. */
+html { background: var(--k-bg); }
+
+/* La finestra del prodotto installato: la striscia dei controlli resta libera. */
+@media (display-mode: window-controls-overlay) {
+  .k-guscio { padding-top: env(titlebar-area-height, 0px); }
+  .k-guscio::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: env(titlebar-area-x, 0px);
+    width: env(titlebar-area-width, 100%);
+    height: env(titlebar-area-height, 0px);
+    z-index: 40;
+    background: var(--k-bg);
+    app-region: drag;
+  }
+  .k-alta { top: env(titlebar-area-height, 0px); }
+  @media (min-width: 1024px) {
+    .k-laterale { top: env(titlebar-area-height, 0px); height: calc(100dvh - env(titlebar-area-height, 0px)); }
+  }
+}
+
+/* Nessun peso inventato: un peso che manca cade sulla faccia più vicina. */
+body { font-synthesis: none; }
+
+/* Una parola troppo lunga va a capo invece di uscire dal suo contenitore. */
+body { overflow-wrap: break-word; hyphens: manual; }
+
+/* La grana del fondo vivo del guscio. */
+:root { --k-grana-strato: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+@media screen {
+  [data-theme="dark"] { --k-grana-strato: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"], [data-theme="dark"]) { --k-grana-strato: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+}
+:root[data-effects="reduced"], :root[data-contrast="high"] { --k-grana-strato: none; }
+@media (prefers-contrast: more) {
+  :root:not([data-k-grana]) { --k-grana-strato: none; }
+}
+.k-fondo:not(.k-fuori) { background: var(--k-grana-strato), var(--k-aurora), var(--k-bg); background-blend-mode: overlay, normal, normal, normal; }
+.k-fondo:not(.k-fuori)::after { display: none; }
+
+/* La carta delle schede centrate non sfoca lo sfondo, che è già sfocato. */
+.k-fuori-carta { -webkit-backdrop-filter: none; backdrop-filter: none; isolation: isolate; }
+
+/* Trasparenza ridotta e contrasti forzati: il vetro diventa opaco. */
+@media (prefers-reduced-transparency: reduce) {
+  :root { --k-glass-bg: var(--k-surface); --k-glass-bg-2: var(--k-surface); --k-glass-blur: 0px; --k-glass-blur-2: 0px; }
+}
+@media (forced-colors: active) {
+  :root { --k-glass-bg: var(--k-surface); --k-glass-bg-2: var(--k-surface); --k-glass-blur: 0px; --k-glass-blur-2: 0px; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --k-glass-bg: var(--k-surface); --k-glass-bg-2: var(--k-surface); }
+}
+
+/* Il movimento ridotto: ogni movimento arriva subito allo stato finale. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 1ms !important; animation-iteration-count: 1 !important; }
+}
+:root[data-effects="reduced"] *, :root[data-effects="reduced"] *::before, :root[data-effects="reduced"] *::after {
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
+  scroll-behavior: auto !important;
+}
+:root[data-effects="reduced"]::view-transition-group(*), :root[data-effects="reduced"]::view-transition-old(*), :root[data-effects="reduced"]::view-transition-new(*) {
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
+}
+
+/* L'anello di fuoco sta sui comandi, non sui contenitori raggiunti da uno script. */
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: none; }
+
+/* Le misure che vengono dai dati, lette da un attributo. */
+[data-k-flex] { flex: attr(data-k-flex type(<number>), 1) 1 0%; }
+[data-k-v] { --v: attr(data-k-v type(<percentage>), 0%); }
+[data-k-i] { --i: attr(data-k-i type(<integer>), 0); }
+[data-k-h] { height: attr(data-k-h type(<percentage>), 0%); }
+[data-k-peso] { --peso: attr(data-k-peso type(<number>), 0); }
+
+/* Una comparsa del prodotto è un elemento a comparsa del browser. */
+[popover].k-comparsa { margin: 0; inset: 0 auto auto 0; overflow: visible; }
+@supports (position-area: bottom) {
+  :root:not([data-k-js]) [popover].k-comparsa {
+    inset: auto;
+    translate: none;
+    position-area: bottom span-left;
+    position-try-fallbacks: flip-block, flip-inline;
+    margin: var(--k-comparsa-distanza) 0;
+  }
+}
+
+/* La barra laterale: nella colonna sul computer, a comparsa sul telefono. */
+@media (min-width: 1024px) {
+  .k-laterale[popover] {
+    inset: 0 auto auto auto;
+    width: auto;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    overflow: visible;
+  }
+}
+@media (max-width: 1023px) {
+  .k-laterale[popover]:popover-open {
+    display: flex;
+    position: fixed;
+    inset: 0 auto auto 0;
+    margin: 0;
+    height: 100dvh;
+    max-height: none;
+    width: min(var(--k-w-cassetto), calc(100vw - var(--k-s-12)));
+    padding: var(--k-s-2);
+    border: 0;
+    background: transparent;
+    color: inherit;
+    overflow: visible;
+  }
+  .k-laterale[popover]:popover-open .k-laterale-dentro {
+    animation: k-cassetto var(--k-dur-sheet) var(--k-ease-out);
+    box-shadow: var(--k-shadow-float);
+  }
+  .k-laterale[popover]::backdrop {
+    background: var(--k-scrim);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+}
+
+/* I bordi fisici dello schermo: il guscio si scosta dalle zone del sistema. */
+.k-guscio { padding-inline: var(--k-safe-l) var(--k-safe-r); }
+.k-alta { padding-top: calc(var(--k-s-3) + var(--k-safe-t)); }
+.k-barra-comando { left: calc(var(--k-s-3) + var(--k-safe-l)); right: calc(var(--k-s-3) + var(--k-safe-r)); }
+@media (min-width: 1024px) {
+  .k-laterale { padding-top: calc(var(--k-s-3) + var(--k-safe-t)); }
+}
+
+/* Il margine di scorrimento tiene i campi fuori dalle barre ferme. */
+html:has(.k-guscio) { scroll-padding-block-start: calc(var(--k-s-3) + var(--k-safe-t) + var(--k-h-alta) + var(--k-s-4)); }
+@media (max-width: 1023px) {
+  html:has(.k-barra-comando) { scroll-padding-block-end: calc(var(--k-s-3) + var(--k-safe-b) + var(--k-h-tabbar) + var(--k-s-4)); }
+}
+
+/* Il tocco: ogni elemento che si preme ha il suo stato premuto. */
+button, [role="button"], summary, a.k-b, a.k-voce, a.k-side-voce, a.k-tab-voce, .k-seg a {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+@media (hover: none) {.k-dettagli summary:active, .v-domande summary:active { background: var(--k-surface-2); }
+  .k-madre .k-capsule-on-brand:active, .k-barra-anno:active, .k-ge-chip:active { transform: scale(var(--k-press)); }
+  .k-finestra-maniglia:active::before { background: var(--k-ink-3); }
+}
+
+/* Un elenco che scorre di lato tiene per sé il gesto quando arriva in fondo. */
+.k-ge-segmenti, .k-ge-tab-num, .k-ip-indice, .k-ip-seg { overscroll-behavior-x: contain; }
+
+/* Il grafico a barre: ogni barra è una scelta, in un gruppo con una sola fermata del tabulatore. */
+figure.k-grafico { margin: 0; display: flex; flex-direction: column; gap: var(--k-s-4); min-width: 0; }
+.k-anno { position: relative; margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-direction: column; gap: var(--k-s-4); }
+.k-anno-testa { display: flex; }
+.k-anno-lettura { display: none; position: absolute; top: 0; inset-inline-start: 0; gap: var(--k-s-6); align-items: baseline; flex-wrap: wrap; }
+.k-anno-lettura.k-anno-spazio { display: flex; position: static; visibility: hidden; }
+.k-anno-colonna:has(:checked) .k-anno-lettura { display: flex; }
+.k-anno-scala { display: flex; flex-direction: column; justify-content: space-between; height: 180px; font-size: var(--k-a-label); color: var(--k-ink-3); text-align: end; font-family: var(--k-font-num); font-variant-numeric: tabular-nums; }
+.k-anno-scala > span { line-height: 0; }
+.k-anno-piano { display: grid; }
+.k-anno-piano > * { grid-area: 1 / 1; }
+.k-anno-righe { position: relative; height: 180px; pointer-events: none; }
+.k-anno-barre { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; height: 180px; border-bottom: 1px solid var(--k-line-strong); }
+.k-anno-riga { position: absolute; inset-inline: 0; border-top: 1px dashed var(--k-line); }
+.k-anno-soglia { position: absolute; inset-inline: 0; z-index: 1; border-top: 1.5px solid var(--k-ink-3); pointer-events: none; }
+.k-anno-colonna { display: flex; align-items: flex-end; height: 100%; min-width: 0; }
+input.k-barra-anno { -webkit-appearance: none; appearance: none; display: block; width: 100%; margin: 0; }
+.k-anno-mesi { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: clamp(2px, 1vw, 8px); margin: var(--k-s-2) 0 0; padding: 0; list-style: none; font-size: var(--k-a-label); color: var(--k-ink-3); }
+.k-anno-mesi > li { text-align: center; white-space: nowrap; }
+.k-anno-mesi > li:first-child { text-align: start; }
+.k-anno-mesi > li:last-child { text-align: end; direction: rtl; }
+.k-anno-mesi > li:last-child:dir(rtl) { direction: ltr; }
+.k-anno-tacca { display: inline-block; width: 1px; height: 6px; background: var(--k-line-strong); }
+.k-anno-legenda { display: flex; flex-wrap: wrap; gap: var(--k-s-4); margin: 0; padding: 0; list-style: none; font-size: var(--k-a-xs); color: var(--k-ink-2); }
+.k-anno-legenda > li { display: inline-flex; align-items: center; gap: 6px; }
+.k-anno-linea { width: 14px; height: 0; border-top: 1.5px solid var(--k-ink-3); }
+[data-k-b] { bottom: attr(data-k-b type(<percentage>), 0%); }
+
+/* Il nome di una riga di tabella si disegna come una cella. */
+.k-tab th[scope="row"] { text-align: start; font-weight: inherit; }
+
+/* Il foglio dal basso segue il dito mentre la maniglia si trascina. */
+@media (max-width: 639px) {
+  :is(dialog, [popover]).k-finestra[data-foglio] { translate: 0 var(--wf-sheet-shift, 0px); }
+  :is(dialog, [popover]).k-finestra[data-foglio][data-wf-gesture="settling"] { transition: translate var(--k-dur-sheet) var(--k-ease-out), max-height var(--k-dur-sheet) var(--k-ease-out); }
+}
+
+/* L'area di tocco: i comandi piccoli raggiungono la soglia del dito. */
+/* Le scelte a segmenti sono collegamenti alti quanto il segmento. */
+.k-seg a { display: inline-flex; align-items: center; text-decoration: none; }
+
+/* Il campo occupa tutta l'altezza della sua cornice. */
+.k-in > :is(input, select) { align-self: stretch; }
+
+:where(.k-b-sm, .k-strada-casa, .k-cerca-finto, .k-capsule:is(a, button), .k-collegamento, .k-seg :is(a, label), .k-riga > a, .k-pie a, .wf-chart__disclosure, .k-laterale-dentro > a, .k-finestra-maniglia, .k-ge-chip, .k-ge-tabella :is(th, td) a, .wf-table__sort, summary.k-collegamento, .k-ge-download, .k-lab:has(.k-ge-file) > label, .k-ip-indice a, .k-i[data-wf-dismiss], .wf-field__reveal, .k-fuori-azioni > a:not(.k-b), .k-fuori-piede a, .k-fuori-check a, .k-ge-pagina > p > a, .k-fuori-lettura .wf-link, .v-barra-logo, .v-ancore a, .v-barra-cta, .v-barra-menu, .v-tema-largo button, .v-link, .v-piede ul a, .v-legale-logo, .v-legale p a) { position: relative; }
+:is(.k-b-sm, .k-strada-casa, .k-cerca-finto, .k-capsule:is(a, button), .k-collegamento, .k-seg :is(a, label), .k-riga > a, .k-pie a, .wf-chart__disclosure, .k-laterale-dentro > a, .k-ge-chip, .k-ge-tabella :is(th, td) a, .wf-table__sort, summary.k-collegamento, .k-ge-download, .k-lab:has(.k-ge-file) > label, .k-ip-indice a, .k-i[data-wf-dismiss], .wf-field__reveal, .k-fuori-azioni > a:not(.k-b), .k-fuori-piede a, .k-fuori-check a, .k-ge-pagina > p > a, .k-fuori-lettura .wf-link, .v-barra-logo, .v-ancore a, .v-barra-cta, .v-barra-menu, .v-tema-largo button, .v-link, .v-piede ul a, .v-legale-logo, .v-legale p a)::before,
+.k-finestra-maniglia::after {
+  content: "";
+  position: absolute;
+  inset-block: calc(min(50%, var(--k-tocco) / 2) - var(--k-tocco) / 2);
+  inset-inline: calc(min(50%, var(--k-tocco) / 2) - var(--k-tocco) / 2);
+}
+
+/* La maniglia sta sul bordo alto del foglio. */
+.k-finestra-maniglia::after { inset-block: 0 auto; height: var(--k-tocco); }
+
+/* Sul dito le voci vicine prendono l'altezza della soglia. */
+@media (pointer: coarse) {
+  .k-side-voce { height: auto; min-height: var(--k-tocco); }
+  .k-voce { min-height: var(--k-tocco); }
+  /* Sul dito il binario dei segmenti lascia lo spazio della soglia. */
+  .k-ge-segmenti { padding-block: calc((var(--k-tocco) - var(--k-h-seg) + var(--k-s-2)) / 2); }
+  /* Le righe di pillole stanno a un passo di soglia. */
+  .k-ge-pannello-controlli { gap: var(--k-s-4); }
+  .k-ge-pannello-controlli .k-ge-controlli ul { row-gap: var(--k-s-4); }
+  /* Sul dito ogni risposta di un gruppo prende l'altezza della soglia. */
+  .k-ge-form fieldset label { min-height: var(--k-tocco); align-items: center; margin-inline: calc(var(--k-s-4) * -1); padding-inline: var(--k-s-4); }
+  /* Sul dito la fila dei segmenti dell'aspetto lascia lo spazio della soglia. */
+  .k-ip-seg { padding-block: calc((var(--k-tocco) - var(--k-h-seg) + var(--k-s-2)) / 2); }
+  /* Sul dito le due frecce che spostano un riquadro prendono la soglia. */
+  .k-ip-ordine .k-i { min-width: var(--k-tocco); min-height: var(--k-tocco); }
+  /* Sul dito i collegamenti del riepilogo e le scelte del conflitto prendono la soglia. */
+  .k-ge-riepilogo li > a { display: flex; align-items: center; min-height: var(--k-tocco); }
+  .wf-conflict .wf-conflict__option { min-height: var(--k-tocco); align-items: center; margin-inline: calc(var(--k-s-4) * -1); padding-inline: var(--k-s-4); }
+  /* La casella di un campo sta dentro la sua etichetta, che prende la soglia. */
+  .k-fuori-check { min-height: calc(var(--k-tocco) + var(--k-s-2)); align-items: center; margin-inline-start: calc(var(--k-s-4) * -1); padding-inline-start: var(--k-s-4); }
+  .k-ip-check { min-height: var(--k-tocco); align-items: center; margin-inline-start: calc(var(--k-s-4) * -1); padding-inline-start: var(--k-s-4); }
+  .wf-field.wf-field--choice > label { min-height: calc(var(--k-tocco) + var(--k-s-2)); align-items: center; margin-inline-start: calc(var(--k-s-4) * -1); padding-inline-start: var(--k-s-4); }
+  /* Le pillole che vanno a capo stanno a un passo di soglia. */
+  .k-ge-controlli > div > ul { row-gap: var(--k-s-4); }
+  .k-ge-controlli.k-ge-controlli > div { row-gap: var(--k-s-5); }
+  .wf-saved__remove { min-width: var(--k-tocco); min-height: var(--k-tocco); }
+  /* Due collegamenti in fila lasciano fra le righe lo spazio delle aree di tocco. */
+  .k-ge-azioni:has(> a.k-collegamento + a.k-collegamento) { row-gap: var(--k-s-6); }
+  /* Le azioni delle schede centrate e i collegamenti del piede lasciano lo spazio delle aree di tocco. */
+  .k-fuori-azioni { row-gap: var(--k-s-5); }
+  .k-fuori-check a { display: inline-block; }
+  .k-fuori-piede nav { row-gap: calc(var(--k-s-6) + var(--k-s-1)); }
+  /* Sul dito i segni del tema della vetrina prendono la soglia intera. */
+  .v-tema:not(.v-tema-largo) button { min-width: var(--k-tocco); min-height: var(--k-tocco); }
+  .v-piede ul { gap: calc(var(--k-s-6) + var(--k-s-1)); }
+  .v-legale p a { display: inline-block; }
+}
+
+/* Le colonne delle barre prendono metà dello spazio fra due barre. */
+.k-anno-barre { --k-anno-barre-passo: clamp(2px, 1vw, 8px); gap: var(--k-anno-barre-passo); touch-action: pan-y; }
+.k-anno-colonna { margin-inline: calc(var(--k-anno-barre-passo) / -2); padding-inline: calc(var(--k-anno-barre-passo) / 2); }
+
+/* Sul dito il bersaglio delle barre è la fascia intera. */
+@media (pointer: coarse) {
+  .k-anno-colonna { pointer-events: none; }
+}
+
+/* La tabella del mese nel quadro. */
+[data-wf-zone="flow"] .k-tab th.k-dx:not([scope="row"]) { font-family: inherit; font-weight: var(--k-w-strong); }
+[data-wf-zone="flow"] .k-tab tbody tr:nth-child(n+3) { font-weight: var(--k-w-strong); }
+
+/* Le pillole di una riga del pannello dei controlli. */
+.k-ge-controlli ul { gap: var(--k-s-2); }
+
+/* Il selettore con la ricerca dentro prende il posto del comando nella stessa cornice. */
+.k-in > .wf-choices { flex: 1; align-self: stretch; display: flex; align-items: center; gap: var(--k-s-2); min-width: 0; position: relative; }
+.wf-choices > .wf-choices__input { align-self: stretch; }
+.wf-choices .wf-choices__mark { flex: none; color: var(--k-ink); stroke-width: calc(var(--k-stroke-icon) * 1.5); pointer-events: none; }
+.wf-choices__list { position: absolute; inset-inline: 0; inset-block-start: 100%; margin: var(--k-s-1) 0 0; max-block-size: min(22rem, 50dvh); overflow-y: auto; overscroll-behavior: contain; list-style: none; color: var(--k-ink); }
+.wf-choices__list:popover-open { position: fixed; inset: auto; margin: 0; }
+.wf-choices__list[hidden], .wf-choices__option[hidden] { display: none; }
+@media (forced-colors: active) {
+  .wf-choices__option[aria-selected="true"] { outline: var(--k-focus-w) solid; outline-offset: calc(var(--k-focus-w) * -1); }
+}
+
+/* Il selettore del sistema si disegna come quello con la ricerca. */
+.k-ge-select option, .k-ge-select optgroup { background-color: var(--k-surface); color: var(--k-ink); }
+@supports selector(:has(*)) {
+  .k-in:has(> .k-ge-select) { position: relative; }
+  .k-in:has(> .k-ge-select)::after { content: ""; position: absolute; inset-block-start: 50%; inset-inline-end: var(--k-s-4); inline-size: var(--k-size-icon); block-size: var(--k-size-icon); translate: 0 -50%; background: var(--k-ink); -webkit-mask: var(--k-mask-chevron-down) center / contain no-repeat; mask: var(--k-mask-chevron-down) center / contain no-repeat; pointer-events: none; }
+  .k-ge-select { appearance: none; padding-inline-end: calc(var(--k-size-icon) + var(--k-s-2)); }
+}
+
+/* I campi di un gruppo con la legenda si stringono sul loro contenuto. */
+.k-ge-form fieldset .k-lab { align-items: flex-start; }
+
+/* Il campo del file: il comando del sistema si stende invisibile sulla cornice. */
+.k-in:has(> .k-ge-file) { position: relative; }
+:root[data-k-js] .k-ge-file input { inset: 0; width: 100%; height: 100%; pointer-events: auto; }
+:root:not([data-k-js]) .k-ge-file input { position: static; width: auto; height: auto; opacity: 1; pointer-events: auto; }
+:root:not([data-k-js]) .k-ge-file [data-wf-file-name] { display: none; }
+
+/* Il file trascinato accende la cornice, quello che non entra la disegna in rosso. */
+.wf-drop--over .k-in { border-color: var(--k-brand); background: var(--k-surface); }
+.wf-drop--refused .k-in { border-color: var(--k-danger); }
+
+/* La barra dell'attesa senza misura; con il movimento ridotto resta ferma e piena. */
+@media (prefers-reduced-motion: reduce) {
+  .k-progress[data-attesa] > span { width: 100%; animation: none; background: var(--k-brand-soft); }
+}
+:root[data-effects="reduced"] .k-progress[data-attesa] > span { width: 100%; animation: none; background: var(--k-brand-soft); }
+
+/* Il campo condizionale esce dalla griglia finché la risposta non lo chiede. */
+.wf-conditional[data-wf-away] { display: none; }
+
+/* Il campo esca sta fuori dallo schermo e non è nascosto. */
+.wf-decoy { position: absolute; inset-inline-start: -100vw; inline-size: 0; block-size: 0; overflow: hidden; }
+
+/* Il comando che mostra la password disegna lo stato in cui la porta. */
+.wf-field__reveal-hide, .wf-field__reveal[aria-pressed="true"] .wf-field__reveal-show { display: none; }
+.wf-field__reveal[aria-pressed="true"] .wf-field__reveal-hide { display: block; }
+
+/* Il consiglio per risparmiare: una scheda tinta di marca, mai dentro un modulo, con la lampadina in testa. */
+.k-consiglio { background: linear-gradient(var(--k-brand-soft), var(--k-brand-soft)), var(--k-surface); }
+.k-consiglio-testa { display: flex; align-items: center; gap: var(--k-s-2); margin: 0 0 var(--k-s-1); color: var(--k-brand-text); font-size: var(--k-a-xs); font-weight: var(--k-w-strong); }
+.k-consiglio-testa svg { flex: none; inline-size: var(--k-size-icon); block-size: var(--k-size-icon); }
+.k-consiglio-testo { margin: 0; max-inline-size: 72ch; color: var(--k-ink); font-size: var(--k-a-sm); line-height: var(--k-lh-body); }
+
+/* I consigli di un'area: titolo, testo e, se c'è, la strada verso la schermata dove si mettono in pratica. */
+.k-consigli { display: flex; flex-direction: column; gap: var(--k-s-4); margin: 0; padding: 0; list-style: none; }
+.k-consigli-voce { display: flex; flex-direction: column; gap: var(--k-s-1); min-width: 0; padding-block-start: var(--k-s-4); border-top: var(--k-rule) solid var(--k-line); }
+.k-consigli-voce:first-child { padding-block-start: 0; border-top: 0; }
+.k-consigli-titolo { margin: 0; color: var(--k-ink); font-size: var(--k-a-body); font-weight: var(--k-w-strong); }
+.k-consigli-testo { margin: 0; max-inline-size: 72ch; color: var(--k-ink-2); font-size: var(--k-a-sm); line-height: var(--k-lh-body); }
+.k-ge-scheda > .k-ge-gloss { align-self: flex-start; padding-bottom: 0; }
+.k-consigli-sotto { margin: var(--k-s-2) 0 0; color: var(--k-ink); font-size: var(--k-a-body); font-weight: var(--k-w-strong); }
+/* I passi da dove partire portano il loro numero, perché l'ordine è quello del peso. */
+.k-consigli--passi { counter-reset: k-passo; }
+.k-consigli--passi > .k-consigli-voce { display: grid; grid-template-columns: var(--k-s-6) minmax(0,1fr); column-gap: var(--k-s-3); row-gap: var(--k-s-1); align-content: start; counter-increment: k-passo; }
+.k-consigli--passi > .k-consigli-voce > * { grid-column: 2; }
+.k-consigli--passi > .k-consigli-voce::before { content: counter(k-passo); grid-column: 1; grid-row: 1 / span 2; align-self: start; display: grid; place-items: center; inline-size: var(--k-s-6); block-size: var(--k-s-6); border-radius: var(--k-r-button); corner-shape: squircle; background: var(--k-brand-soft); color: var(--k-brand-text); font-family: var(--k-font-num); font-size: var(--k-a-xs); font-variant-numeric: tabular-nums; font-weight: var(--k-w-strong); }
+
+/* Il conflitto di scrittura in testa al modulo. */
+.wf-conflict__field { display: flex; flex-direction: column; gap: var(--k-s-2); min-width: 0; margin: 0; padding: var(--k-s-4); border: var(--k-rule) solid var(--k-line); border-radius: calc(var(--k-r-inner) - var(--k-s-4)); corner-shape: squircle; }
+.wf-conflict__field legend { padding-inline: var(--k-s-2); font-weight: var(--k-w-strong); color: var(--k-ink); }
+.wf-conflict__option { display: flex; align-items: flex-start; gap: var(--k-s-2); font-size: var(--k-a-sm); color: var(--k-ink); }
+.wf-conflict__option input { accent-color: var(--k-brand); }
+.wf-conflict__which { font-weight: var(--k-w-strong); }
+
+/* L'indice di una pagina a sezioni. */
+.k-ip-indice > ul { display: flex; flex-direction: column; gap: var(--k-s-1); min-width: 0; margin: 0; padding: 0; list-style: none; }
+@media (max-width: 900px) {
+  .k-ip-indice > ul { flex-direction: row; }
+  .k-ip-indice li { flex: none; }
+}
+
+/* Le preferenze dell'aspetto sono gruppi di scelte veri. */
+.k-ip-aspetti, .k-ip-ordinamento { display: flex; flex-direction: column; gap: var(--k-s-5); }
+.k-ip-aspetto { min-width: 0; margin: 0; padding-inline: 0; border-top: 0; border-inline: 0; }
+.k-ip-aspetto > legend { float: inline-start; grid-column: 1; grid-row: 1; margin: 0; padding: 0; }
+.k-ip-aspetto > p { grid-column: 1; grid-row: 2; margin: 0; }
+.k-ip-aspetto > .k-ip-seg { grid-column: 2; grid-row: 1 / span 2; }
+@media (max-width: 900px) {
+  .k-ip-aspetto > .k-ip-seg { grid-column: 1; grid-row: 3; }
+}
+.k-seg label { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--k-s-1); text-align: center; }
+
+/* La fila dei segmenti dell'aspetto non scorre: la voce più lunga si accorcia. */
+.k-ip-seg { overflow: hidden; }
+.k-ip-seg label { flex: none; white-space: nowrap; }
+.k-ip-seg label.wf-choice__option--long { flex: 0 1 auto; min-width: 0; }
+.wf-choice__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.k-seg label:has(> input:focus-visible) { outline: var(--k-focus-w) solid var(--k-focus); outline-offset: 0; }
+
+/* Il numero che non entra si rimpicciolisce invece di tagliarsi. */
+:root { --k-cifra-grande: 0.56; --k-cifra-piccola: 0.25; --k-mono-avanzamento: 0.56; }
+:is(.k-madre-numero, .k-ind-numero)[data-wf-glyphs] { container-type: inline-size; }
+@supports (x: attr(x type(*))) {
+  :is(.k-madre-numero, .k-ind-numero) > .k-q-grande[data-k-cifre] { font-size: min(1em, calc(100cqi / (attr(data-k-cifre type(<number>), 1) * var(--k-cifra-grande) + attr(data-k-cifre-piccole type(<number>), 0) * var(--k-cifra-piccola)))); }
+}
+@supports not (x: attr(x type(*))) {
+  :is(.k-madre-numero, .k-ind-numero)[data-wf-glyphs="8"] > .k-q-grande { font-size: min(1em, calc(100cqi / 8 / var(--k-mono-avanzamento))); }
+  :is(.k-madre-numero, .k-ind-numero)[data-wf-glyphs="10"] > .k-q-grande { font-size: min(1em, calc(100cqi / 10 / var(--k-mono-avanzamento))); }
+  :is(.k-madre-numero, .k-ind-numero)[data-wf-glyphs="12"] > .k-q-grande { font-size: min(1em, calc(100cqi / 12 / var(--k-mono-avanzamento))); }
+  :is(.k-madre-numero, .k-ind-numero)[data-wf-glyphs="14"] > .k-q-grande { font-size: min(1em, calc(100cqi / 14 / var(--k-mono-avanzamento))); }
+  :is(.k-madre-numero, .k-ind-numero)[data-wf-glyphs="16"] > .k-q-grande { font-size: min(1em, calc(100cqi / 16 / var(--k-mono-avanzamento))); }
+  :is(.k-madre-numero, .k-ind-numero)[data-wf-glyphs="18"] > .k-q-grande { font-size: min(1em, calc(100cqi / 18 / var(--k-mono-avanzamento))); }
+  :is(.k-madre-numero, .k-ind-numero)[data-wf-glyphs="20"] > .k-q-grande { font-size: min(1em, calc(100cqi / 20 / var(--k-mono-avanzamento))); }
+  :is(.k-madre-numero, .k-ind-numero)[data-wf-glyphs="22"] > .k-q-grande { font-size: min(1em, calc(100cqi / 22 / var(--k-mono-avanzamento))); }
+}
+
+/* Il valore cambiato sul posto si accende per un momento. */
+[data-wf-value] { transition: background-color var(--k-dur-2) var(--k-ease-out); }
+[data-wf-value][data-wf-rewritten], .k-tab tr [data-wf-value][data-wf-rewritten] { background-color: var(--k-surface-3); transition: none; }
+
+/* Un codice da copiare si seleziona intero al primo tocco. */
+.k-ip-codice code, .k-ip-recovery code { user-select: all; }
+[data-wf-copied] { position: relative; }
+[data-wf-copied]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--k-brand-soft); opacity: 0; pointer-events: none; animation: k-copiato var(--k-dur-2) var(--k-ease-out); }
+@keyframes k-copiato { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  [data-wf-copied]::after { animation: none; opacity: 1; }
+}
+:root[data-effects="reduced"] [data-wf-copied]::after { animation: none; opacity: 1; }
+
+/* La revoca chiede la conferma sul posto. */
+.k-ip-revoca > summary { list-style: none; }
+.k-ip-revoca > summary::-webkit-details-marker { display: none; }
+.k-ip-revoca[open] > form { margin-top: var(--k-s-2); }
+
+/* La libreria dei componenti. */
+:root {
+  --k-cornice-stretta: calc(320px - 2 * var(--k-s-3) - 2 * var(--k-s-4) - 2 * var(--k-rule));
+  --k-cornice-telefono: calc(390px - 2 * var(--k-s-3) - 2 * var(--k-s-4) - 2 * var(--k-rule));
+  --k-cornice-tavoletta: calc(768px - 2 * var(--k-s-5) - 2 * var(--k-s-6) - 2 * var(--k-rule));
+  --k-cornice-scrivania: calc(var(--k-ge-max) - 2 * var(--k-s-6) - 2 * var(--k-rule));
+}
+.k-ip-campione { display: flex; flex-direction: column; gap: var(--k-s-3); min-width: 0; }
+/* Il campione sta sulla superficie della scheda. */
+.wf-gallery__sample { padding: var(--k-s-4); border-radius: var(--k-r-control); corner-shape: squircle; background: var(--k-surface); }
+.wf-gallery__state { margin: 0; }
+.wf-gallery__widths { display: flex; flex-wrap: wrap; gap: var(--k-s-4); }
+.wf-gallery__widths > :first-child { flex: 0 1 var(--k-ge-side); }
+.wf-gallery__widths > :last-child { flex: 1 1 var(--k-cornice-telefono); }
+.wf-gallery--framed .wf-gallery__stage { overflow-x: auto; overscroll-behavior-x: contain; }
+.wf-gallery--framed .wf-gallery__sample { box-sizing: content-box; flex: none; }
+.wf-gallery--narrow .wf-gallery__sample { inline-size: var(--k-cornice-stretta); }
+.wf-gallery--phone .wf-gallery__sample { inline-size: var(--k-cornice-telefono); }
+.wf-gallery--tablet .wf-gallery__sample { inline-size: var(--k-cornice-tavoletta); }
+.wf-gallery--desktop .wf-gallery__sample { inline-size: var(--k-cornice-scrivania); }
+/* Nella libreria il messaggio che sparisce da solo sta nel suo riquadro. */
+.wf-gallery__sample .k-esiti { position: static; inline-size: auto; margin-inline: 0; }
+
+/* La casella di un campo sta dentro la sua etichetta. */
+.wf-field--choice > label { display: flex; align-items: flex-start; gap: var(--k-s-2); }
+
+/* Le parole di una premessa stanno nel suo inchiostro. */
+.k-ge-premessa p { color: inherit; }
+
+/* Il campo della password che si sceglie, con le regole sotto. */
+.k-ip-segreto { display: contents; }
+.k-ip-password { align-self: stretch; }
+.k-ip-password > input { align-self: stretch; }
+:is(.k-ip-regole, .k-fuori-regole) > ul { display: flex; flex-direction: column; gap: var(--k-s-2); margin: 0; padding: 0; list-style: none; }
+
+/* L'avviso sulle chiavi del dispositivo lo mostra solo lo script. */
+[data-wf-passkey-unsupported]:not([data-wf-passkey-unsupported="shown"]) { display: none; }
+
+/* Le schede centrate. */
+.wf-body.k-fuori { overflow: visible; }
+.k-fuori-logo > svg { display: block; block-size: var(--k-s-8); inline-size: auto; }
+.k-fuori-chiave { display: grid; gap: var(--k-s-5); margin-block-start: var(--k-s-5); }
+.k-fuori-azioni > p { margin: 0; color: var(--k-ink-2); }
+.k-fuori-azioni > a.k-b-principale { color: var(--k-brand-ink); }
+
+/* Il codice a sei cifre: un campo solo sopra le caselle. */
+.wf-field--passcode { container-type: inline-size; }
+.wf-passcode { --wf-passcode-passo: clamp(var(--k-s-1), 2vw, calc(var(--k-s-2) + var(--k-s-1) / 2)); --wf-passcode-cella: calc((100cqi - 5 * var(--wf-passcode-passo)) / 6); position: relative; display: block; overflow: clip; }
+.wf-passcode > .k-fuori-caselle { gap: var(--wf-passcode-passo); pointer-events: none; }
+.wf-passcode:focus-within > .k-fuori-caselle > span { border-color: var(--brand); }
+.wf-passcode > .wf-field__input--passcode { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: calc(100% + var(--wf-passcode-cella) + var(--wf-passcode-passo)); margin: 0; padding: 0 0 0 calc((var(--wf-passcode-cella) - 1ch) / 2); border: 0; outline: 0; background: transparent; color: var(--k-ink); caret-color: var(--k-brand); font: 600 clamp(1.2rem, 7vw, 1.8rem) / 1 var(--k-font-num); letter-spacing: calc(var(--wf-passcode-cella) + var(--wf-passcode-passo) - 1ch); }
+.wf-passcode > .wf-field__input--passcode[data-wf-full] { caret-color: var(--k-caret-none); }
+
+/* Un modulo senza campi non lascia lo stacco della griglia. */
+.k-ge-form-griglia:not(:has(*)) { display: none; }
+
+/* La scheda del pericolo porta la conseguenza nel corpo e il pulsante largo. */
+.k-ge-dettaglio :is(.k-ge-pericolo, .k-ge-stati) .k-scheda-riga { margin-top: var(--k-s-5); font-size: inherit; line-height: inherit; }
+:is(.k-ge-pericolo, .k-ge-stati) .k-ge-form:not(:has(.k-lab)) { align-items: stretch; }
+:is(.k-ge-pericolo, .k-ge-stati) .k-ge-azioni > .k-b { flex: 1; }
+.k-ge-form > .wf-form__live:empty { margin-top: calc(var(--k-s-5) * -1); }
+
+/* La spiegazione di una parola sta attaccata al campo che la usa, subito sopra. */
+.k-ge-form-griglia > .k-ge-gloss { align-self: start; margin-block-start: calc(var(--k-s-2) - var(--k-s-5)); padding-bottom: 0; }
+
+/* La tabella lunga tiene ferma l'intestazione da 768 px in su. */
+:root { --k-tabella-alta: 70dvh; }
+
+@media (min-width: 768px) {
+  .wf-table.wf-table--tall { max-block-size: var(--k-tabella-alta); overflow-y: auto; overscroll-behavior: contain; scroll-padding-block-start: var(--k-tocco); }
+  .wf-table.wf-table--tall thead th { position: sticky; inset-block-start: 0; background: var(--k-surface); }
+}
+
+/* Il comando che apre il menu porta il segno della barra laterale. */
+.k-strada-casa > .k-ico { display: inline-block; vertical-align: middle; margin-inline-end: var(--k-s-1); }
+
+/* Il marchio nella barra laterale. */
+.k-laterale-dentro > a > svg { display: block; height: 26px; width: 73px; }
+
+/* La coda della colonna del guscio: il piè e i collegamenti alle regioni. */
+.k-contenuto:has(+ .k-contenuto-coda) { flex: none; padding-bottom: 0; }
+.k-contenuto-coda { flex: 1; padding-top: var(--k-s-4); }
+
+/* Il comando del tema: si vede il pulsante che porta all'altro tema. */
+:root:not([data-theme="dark"]) .k-cambio-tema[data-tema="dark"],
+:root[data-theme="dark"] .k-cambio-tema[data-tema="light"] { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"], [data-theme="dark"]) .k-cambio-tema[data-tema="light"] { display: none; }
+  :root:not([data-theme="light"], [data-theme="dark"]) .k-cambio-tema[data-tema="dark"] { display: inline-flex; }
+}
+:root[data-k-js] .k-cambio-tema[data-tema] { display: inline-flex; }
+:root[data-k-js] .k-cambio-tema[hidden] { display: none; }
+
+/* Sul telefono ogni riga di una tabella a schede diventa un blocco. */
+.k-cella-etichetta { display: none; }
+@media (max-width: 520px) {
+  /* La didascalia di una tabella a blocchi non si stringe. */
+  .k-tab-carte caption { display: block; }
+  .k-tab-carte :is(td, th[scope="row"]).k-cella-etichettata { display: flex; justify-content: space-between; align-items: center; }
+  .k-cella-etichetta { display: inline; font-family: var(--k-font-text); color: var(--k-ink-2); }
+}
+
+/* Sul telefono la scheda di una riga non ripete quello che la riga dice già: il nome della riga è il titolo,
+   il primo importo gli sta accanto, e una tabella di due colonne si legge come le righe delle impostazioni,
+   la voce a sinistra e il valore a destra. Il confronto fra scenari ha la sua forma e resta fuori. */
+@media (max-width: 520px) {
+  .k-tab-carte th[scope="row"] { color: var(--k-ink); font-weight: var(--k-w-strong); }
+  .k-tab-carte th[scope="row"][data-col]::before { content: none; }
+  /* Parole e importo di una cella restano un pezzo solo, allineato a destra, invece di farsi due colonne. */
+  .k-tab-carte td[data-col] { gap: var(--k-s-3); }
+  .k-tab-carte td[data-col] > .k-cella-valore { min-width: 0; text-align: end; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  /* I comandi di una riga finiscono sullo stesso margine dei valori. */
+  .k-tab-carte td[data-col] > .k-ge-azioni { justify-content: flex-end; margin-inline-end: calc(var(--k-s-3) * -1); }
+  @supports selector(:has(*)) {
+    .k-tab-carte:not(.k-ge-confronto) tr:has(> td.k-dx) { display: grid; grid-template-columns: minmax(0,1fr) auto; column-gap: var(--k-s-3); align-items: baseline; }
+    .k-tab-carte:not(.k-ge-confronto) tr:has(> td.k-dx) > * { grid-column: 1 / -1; }
+    .k-tab-carte:not(.k-ge-confronto) tr:has(> td.k-dx) > th[scope="row"] { grid-column: 1; grid-row: 1; }
+    .k-tab-carte:not(.k-ge-confronto) tr > td.k-dx:not(.k-dx ~ .k-dx) { grid-column: 2; grid-row: 1; justify-content: flex-end; font-weight: var(--k-w-strong); }
+    .k-tab-carte:not(.k-ge-confronto) tr > td.k-dx:not(.k-dx ~ .k-dx)::before, .k-tab-carte:not(.k-ge-confronto) tr > td.k-dx:not(.k-dx ~ .k-dx) > .k-cella-etichetta { content: none; display: none; }
+    .k-tab-carte:not(.k-ge-confronto) tr:has(> :nth-child(2):last-child) { display: flex; align-items: baseline; justify-content: space-between; gap: var(--k-s-3); }
+    .k-tab-carte:not(.k-ge-confronto) tr:has(> :nth-child(2):last-child) > th[scope="row"] { flex: 1 1 0; width: auto; min-width: 0; color: var(--k-ink-2); font-weight: var(--k-w-regular); }
+    .k-tab-carte:not(.k-ge-confronto) tr:has(> :nth-child(2):last-child) > td { flex: 1.4 1 0; width: auto; min-width: 0; justify-content: flex-end; text-align: end; overflow-wrap: anywhere; }
+    .k-tab-carte:not(.k-ge-confronto) tr:has(> :nth-child(2):last-child) > td::before { content: none; }
+    /* Una tabella di nomi e descrizioni lunghe si impila: il nome sopra, la descrizione sotto, a sinistra. */
+    .k-tab-carte.k-tab-pila tr:has(> :nth-child(2):last-child) { flex-direction: column; align-items: stretch; gap: var(--k-s-1); }
+    .k-tab-carte.k-tab-pila tr:has(> :nth-child(2):last-child) > td { justify-content: flex-start; text-align: start; color: var(--k-ink-2); }
+  }
+}
+
+/* Il punto dove arriva la mediana, sopra il disegno. */
+.k-q-punto[data-k-x] {
+  left: calc(attr(data-k-x type(<percentage>), 0%) - 6px);
+  top: calc(attr(data-k-y type(<length>), 0px) - 6px);
+}
+
+/* Quello che entra in vista lo scopre lo script; senza script niente resta nascosto. */
+@keyframes k-mostra { to { opacity: 1; transform: none; stroke-dashoffset: 0; } }
+/* Le schede che salgono in fila entrano dal foglio al primo dipinto. */
+@keyframes k-sale-entra { from { opacity: 0; transform: translateY(var(--k-rise)); } to { opacity: 1; transform: none; } }
+.k-sale:not([data-attende]) { opacity: 1; transform: none; animation: k-sale-entra var(--k-dur-2) var(--k-ease-out) calc(var(--i, 0) * var(--k-dur-stagger)) backwards; }
+@media (prefers-reduced-motion: reduce) {
+  .k-sale { animation: none; }
+}
+:root:not([data-k-js]) :is(.k-draw, .k-band, .k-grow, .k-draw-x) { animation: k-mostra 1ms 2500ms both; }
+/* I disegni di una scheda che entra partono con lei. */
+:root { --k-band-ritardo: 300ms; --k-grow-passo: 30ms; }
+@keyframes k-draw-entra { from { stroke-dashoffset: 4000; } to { stroke-dashoffset: 0; } }
+@keyframes k-band-entra { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes k-draw-x-entra { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes k-grow-entra { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.k-sale:not([data-attende]) .k-draw { stroke-dashoffset: 0; animation: k-draw-entra var(--k-dur-draw) var(--k-ease-out) backwards; }
+.k-sale:not([data-attende]) .k-band { transform: scaleY(1); animation: k-band-entra var(--k-dur-draw) var(--k-ease-out) var(--k-band-ritardo) backwards; }
+.k-sale:not([data-attende]) .k-draw-x { transform: scaleX(1); animation: k-draw-x-entra var(--k-dur-draw) var(--k-ease-out) backwards; }
+.k-sale:not([data-attende]) .k-grow { transform: scaleY(1); animation: k-grow-entra var(--k-dur-2) var(--k-ease-out) calc(var(--i, 0) * var(--k-grow-passo)) backwards; }
+@media (scripting: none) {
+  .k-sale { opacity: 1; transform: none; animation: none; }
+  .k-sale :is(.k-draw, .k-band, .k-draw-x, .k-grow) { animation: none; }
+  .k-draw { stroke-dashoffset: 0; }
+  .k-band, .k-grow, .k-draw-x { transform: none; }
+}
+
+/* Il ripiego in esadecimale per i browser che non conoscono oklch. */
+@supports not (color: oklch(0% 0 0)) {
+  :root {
+    --brand: #5F5EFF;
+    --tinta-ciano: #00B8DB;
+    --tinta-viola: #8E51FF;
+    --tinta-ambra: #FE9A00;
+    --tinta-verde: #00C950;
+    --tinta-verde-tenue: #00C95073;
+    --k-bg: #F1F5F9;
+    --k-surface: #FFFFFF;
+    --k-surface-2: #F8FAFC;
+    --k-surface-3: #E2E8F0;
+    --k-ink: #0F172B;
+    --k-ink-2: #5F718B;
+    --k-ink-3: #90A1B9;
+    --k-line: #0F172B14;
+    --k-line-strong: #0F172B29;
+    --k-brand-ink: #FFFFFF;
+    --k-brand-ink-2: #FFFFFF;
+    --k-brand-soft: #5F5EFF1A;
+    --k-brand-text: #4F39F6;
+    --k-up: #007A55;
+    --k-down: #C70036;
+    --k-up-soft: #007A551A;
+    --k-down-soft: #C700361F;
+    --k-glass-bg: #FFFFFF9E;
+    --k-glass-edge: #FFFFFFF2;
+    --k-glass-rim: #0F172B14;
+    --k-focus: #4F39F6;
+    --k-danger: #C70036;
+    --k-danger-hover: #A50036;
+    --k-danger-soft: #C700361A;
+    --k-danger-pieno: #C70036;
+    --k-danger-pieno-hover: #A50036;
+    --k-avviso-testo: #956437;
+    --k-seg-ink: #4E5E77;
+    --k-brand-hover: #4F39F6;
+    --k-glass-bg-2: #FFFFFFC7;
+    --k-scrim: #0F172B52;
+    --k-skel: #E2E8F0;
+    --k-skel-hi: #F1F5F9;
+    --k-on-brand-soft: #FFFFFF2E;
+    --k-ge-danger-line: #C7003657;
+    --k-ge-warning-line: #FE9A0073;
+    --v-carta-bg: #FFFFFF80;
+    --v-numero-filo: #0F172B1F;
+    --v-finestra-bg: #F8FAFC;
+    --v-finestra-linea: #0F172B24;
+    --v-finestra-rosso: #FF2056;
+    --v-finestra-giallo: #FE9A00;
+    --v-finestra-verde: #00C950;
+    --v-tema-ink: #566781;
+    --k-gesto-luce: #FAFAFAB3;
+    --k-gesto-peso-bg: #5F5EFF17;
+    --k-gesto-lastra-filo: #D476D1;
+  }
+}
+
+/* Il primo avvio e il secondo fattore. */
+output.k-2fa-segreto { font-family: var(--k-font-num); font-variant-numeric: tabular-nums; user-select: all; }
+
+/* Il codice da inquadrare è scuro su chiaro in tutti i temi. */
+:root { --k-qr-chiaro: #FFFFFF; --k-qr-scuro: #000000; --k-qr-lato: 15rem; }
+@media (min-width: 1024px) {
+  .k-2fa-apri { align-self: flex-start; }
+}
+.k-2fa-qr { display: block; inline-size: min(100%, var(--k-qr-lato)); block-size: auto; aspect-ratio: 1; background: var(--k-qr-chiaro); border-radius: var(--k-r-inner); corner-shape: squircle; forced-color-adjust: none; }
+.k-2fa-qr path { fill: var(--k-qr-scuro); }
+.k-2fa-copia { display: flex; flex-wrap: wrap; align-items: center; gap: var(--k-s-2); }
+.k-2fa-copia:not(:has(button:not([hidden]))) { display: none; }
+
+/* L'esito di ogni verifica dell'installazione, in grassetto. */
+.k-install .k-tab tbody td:first-of-type { font-weight: 700; }
+
+/* Un pulsante largo quanto la scheda porta la fila delle azioni. */
+.k-ge-form > .k-ge-azioni:has(> .k-fuori-pieno) { align-self: stretch; }
+
+/* Le pagine da leggere. */
+.k-fuori-testo section > div { display: grid; gap: var(--k-s-3); }
+.k-fuori-lettura .wf-link { display: inline-block; color: var(--k-brand-text); text-decoration: underline; }
+
+/* La vetrina. */
+.v-apertura-testo { display: grid; gap: var(--k-s-6); align-content: center; }
+.v-apertura-lead { max-width: var(--v-colonna-stretta); }
+.v-apertura-azioni { display: grid; gap: var(--k-s-4); }
+.v-schermo picture > img { display: block; inline-size: 100%; block-size: auto; }
+.v-meccanismo-schermo:not([data-attivo]) { display: none; }
+.v-riquadro-testo { display: grid; gap: var(--k-s-3); align-content: start; }
+.v-titolo-stretto { max-width: 14ch; }
+.v-titolo-medio { max-width: 16ch; }
+.v-blocco-testo { display: grid; gap: var(--k-s-4); }
+.v-blocco-titolo { margin-top: calc(-1 * var(--k-s-2)); }
+.v-diviso-testa { display: grid; gap: var(--k-s-6); align-content: start; }
+.v-chiusura-azioni { display: grid; gap: var(--k-s-3); justify-items: center; }
+.v-piede-marca { display: grid; gap: var(--k-s-3); align-content: start; }
+.v-piede-nome { color: var(--k-ink); }
+:is(.v-barra-logo, .v-piede-logo) > svg { display: block; block-size: var(--k-s-6); inline-size: auto; }
+/* Il logotipo della vetrina prende il colore del testo e segue il tema. */
+:is(.v-barra-logo, .v-piede-logo, .v-legale-logo) > svg { color: var(--k-ink); }
+.v-spunta circle { fill: var(--k-brand-soft); }
+.v-legale-logo > svg { display: block; block-size: calc(var(--k-s-6) + var(--k-s-1) / 2); inline-size: auto; }
+.v-galleria { padding-block: var(--k-s-12) 0; }
+.v-galleria-testa { display: flex; align-items: center; justify-content: space-between; gap: var(--k-s-4); margin-block-end: var(--k-s-10); }
+.v-galleria-banco { display: grid; gap: var(--k-s-4); margin-block-start: var(--k-s-6); }
+.v-galleria-media { max-width: calc(var(--k-s-24) * 4); margin-block-start: var(--k-s-6); }
+/* Le schermate di telefono hanno l'altezza della cornice. */
+.v-schermo:is([data-v-altezza], [data-v-stretto]) picture > img { object-fit: cover; object-position: top; }
+.v-schermo[data-v-altezza="720"] picture > img { aspect-ratio: 390 / 720; }
+.v-schermo[data-v-altezza="640"] picture > img { aspect-ratio: 390 / 640; }
+.v-schermo[data-v-altezza="560"] picture > img { aspect-ratio: 390 / 560; }
+.v-schermo[data-v-altezza="520"] picture > img { aspect-ratio: 390 / 520; }
+@media (max-width: 767px) {
+  .v-blocco .v-schermo[data-v-stretto="480"] picture > img { aspect-ratio: 390 / 480; }
+}
+@media (max-width: 1023px) {
+  .v-riquadro-largo .v-schermo[data-v-stretto="480"] picture > img { aspect-ratio: 390 / 480; }
+}
+/* La barra della vetrina si centra e resta ferma in cima. */
+.v-barra { inset-inline: 50% auto; margin-inline: 0; translate: -50% 0; }
+.v-barra:dir(rtl) { translate: 50% 0; }
+/* Sul computer il menu delle sezioni segue il logo. */
+@media (min-width: 1024px) {
+  .v-barra-pillola > nav { margin-inline-end: auto; }
+  .v-ancore { margin-inline: var(--k-s-2) 0; }
+}
+
+/* Il piè di pagina dell'applicazione sta al centro della sua colonna. */
+.k-pie { align-items: center; text-align: center; }
+.k-pie nav, .k-fuori-piede nav { justify-content: center; }
+.k-fuori-piede { margin-inline: auto; text-align: center; }
+.k-fuori-piede p { margin-inline: auto; }
+.k-contenuto-coda .wf-regions { text-align: center; }

@@ -1,0 +1,32 @@
+/* Quello che serve alla sola applicazione e non alla vetrina. */
+
+/* Le due soglie del gesto che chiude il foglio dal basso, lette dallo script. */
+:root { --wf-sheet-dismiss-part: 0.35; --wf-sheet-dismiss-speed: 0.5; }
+
+/* I segni senza un elemento proprio: la freccia del selettore e il cursore del codice a sei cifre. */
+:root { --k-mask-chevron-down: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.625' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>"); }
+:root { --k-caret-none: transparent; }
+
+/* Con gli effetti ridotti il vetro diventa pieno. */
+:root[data-effects="reduced"] { --k-glass-bg: var(--k-surface); --k-glass-bg-2: var(--k-surface); --k-glass-blur-2: 0px; }
+
+/* L'apertura di una pagina non si anima: lo script la chiude dopo il foglio intero. */
+:root[data-wf-starting] *, :root[data-wf-starting] *::before, :root[data-wf-starting] *::after { transition: none !important; }
+
+/* Il passaggio da una pagina all'altra, dove il browser conosce le transizioni fra documenti. */
+@view-transition { navigation: auto; }
+
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+  animation-duration: var(--k-dur-1);
+  animation-timing-function: var(--k-ease-out);
+}
+
+/* Il tocco attraversa lo strato del passaggio e arriva alla pagina nuova. */
+::view-transition { pointer-events: none; }
+
+/* Le barre e il menu hanno un nome proprio e non sfumano a ogni pagina. */
+.k-alta-vetro { view-transition-name: wf-topbar; }
+.k-laterale { view-transition-name: wf-navigation; }
+.k-barra-comando > .k-glass { view-transition-name: wf-dock; }
+.k-bento { view-transition-name: wf-board; }
+[data-wf-continuity] { view-transition-name: attr(data-wf-continuity type(<custom-ident>), none); }

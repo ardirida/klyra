@@ -1,0 +1,13 @@
+# Il codice PHP dell'applicazione non è servito dal web server: si raggiunge
+# solo attraverso public/index.php.
+#
+# Dove la radice servita si può spostare, e sul server gestito si può, questa
+# cartella le sta accanto e fuori: non esiste un indirizzo che vi arrivi, e la
+# negazione qui sotto è la seconda linea. Dove la radice non si sposta, questa
+# cartella finisce dentro di essa accanto a index.php, e allora la negazione è
+# l'unica protezione che resta. Il file vale in entrambi i casi, perché non sa
+# in quale dei due si trova.
+#
+# Il web server della produzione non legge questo file: le stesse negazioni
+# vivono nella configurazione del sito, e le due forme si tengono allineate.
+Require all denied

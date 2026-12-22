@@ -1,0 +1,67 @@
+# Riscrittura verso il front controller, HTTPS e intestazioni di protezione, per Apache.
+
+Options -Indexes -MultiViews
+
+<IfModule mod_setenvif.c>
+    SetEnvIf Request_URI "\.[0-9a-f]{12}\.[A-Za-z0-9]+$" wf_versioned_asset
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    # Gli stessi valori che manda il codice.
+    Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "no-referrer"
+    Header always set Permissions-Policy "accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=()"
+    Header always set X-Robots-Tag "noindex, nofollow"
+
+    Header always set Reporting-Endpoints "policy=\"/violazioni\""
+
+    Header always set Cross-Origin-Opener-Policy "same-origin"
+    Header always set Cross-Origin-Embedder-Policy "require-corp"
+    Header always set Cross-Origin-Resource-Policy "same-origin"
+
+    Header always unset X-Powered-By
+
+    # Sui file serviti senza PHP; sulle pagine la politica la manda PHP, con il valore sorteggiato.
+    <FilesMatch "\.(css|js|mjs|json|map|svg|woff2|png|jpe?g|gif|webp|ico|txt|xml|webmanifest)$">
+        Header always set Content-Security-Policy "default-src 'none'; frame-ancestors 'none'; base-uri 'none'"
+    </FilesMatch>
+
+    <IfModule mod_mime.c>
+        AddType text/javascript .mjs
+    </IfModule>
+
+    # Un anno solo per i nomi con l'impronta; la seconda riga sostituisce la prima.
+    <FilesMatch "\.(css|js|mjs|svg|woff2|png|jpe?g|gif|webp|ico|webmanifest)$">
+        Header always set Cache-Control "public, no-cache"
+        Header always set Cache-Control "public, max-age=31536000, immutable" env=wf_versioned_asset
+    </FilesMatch>
+</IfModule>
+
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "^version\.txt$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "^(composer\.(json|lock)|package(-lock)?\.json|yarn\.lock|Dockerfile[^/]*|docker-compose\.[^/]*|README[^/]*)$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "(?i)\.(sql|bak|orig|save|old|swp|swo|tmp|log|ini|lock|md|sh|bash|tar|gz|tgz|zip)$">
+    Require all denied
+</FilesMatch>

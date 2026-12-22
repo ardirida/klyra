@@ -1,0 +1,22 @@
+# I flussi critici per il denaro e per l'accesso.
+#
+# Una riga per flusso: la chiave con cui un gruppo di tools/test.php lo
+# dichiara, poi lo stato. Il corridore confronta questo elenco con quello che
+# l'esecuzione ha davvero dichiarato, quindi togliere o disattivare un gruppo
+# non basta a far sparire il flusso dal controllo: la suite fallisce.
+#
+#   presente  un gruppo deve dichiarare questa chiave
+#   attesa    il flusso non esiste ancora nel prodotto; il giorno in cui un
+#             gruppo lo dichiara, questa riga va promossa a presente
+#
+# Le righe che cominciano con il cancelletto sono commenti.
+
+sign_in                              presente
+progressive_lockout                  presente
+sign_out_revocation                  presente
+password_change_global_revocation    presente
+password_recovery_single_use_token   presente
+ownership_check                      presente
+movement_trash_recovery              presente
+account_closure                      presente
+csv_import                           presente

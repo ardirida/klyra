@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="{{lingua}}" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{t:gallery.title}} - {{nome}}</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F1F5F9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#020618">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="stylesheet" href="/assets/css/landing.css">
+<link rel="stylesheet" href="/assets/css/print.css" media="print">
+<script>{{temaInLinea}}</script>
+</head>
+<body>
+<!-- Lucide 0.575.0 | ISC License | Copyright (c) Lucide Contributors, portions Copyright (c) Cole Bemis (Feather, MIT License) | https://lucide.dev/license -->
+<div class="v-pagina" data-tinta="apertura" data-v-pagina>
+<a class="k-salta k-b k-b-principale" href="#contenuto">{{t:skip.label}}</a>
+<div class="v-fondo" aria-hidden="true"></div>
+<main class="v-contenuto" id="contenuto" tabindex="-1">
+    <div class="v-riga v-galleria">
+        <header class="v-galleria-testa">
+            <a class="v-barra-logo" href="/">{{logo}}</a>
+            <div class="v-tema v-tema-largo v-galleria-tema" role="group" aria-label="{{t:theme.label}}" data-v-tema hidden>
+                <button type="button" aria-pressed="true" data-v-tema-scelta="system"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg><span>{{t:theme.system}}</span></button>
+                <button type="button" aria-pressed="false" data-v-tema-scelta="light"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span>{{t:theme.light}}</span></button>
+                <button type="button" aria-pressed="false" data-v-tema-scelta="dark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><span>{{t:theme.dark}}</span></button>
+            </div>
+        </header>
+        <h1 class="v-titolo">{{t:gallery.title}}</h1>
+        <p class="v-lead">{{t:gallery.lead}}</p>
+        <p class="v-nota">{{t:gallery.conditions}}</p>
+
+        <section class="v-sezione" id="famiglia-tipografia" aria-labelledby="famiglia-tipografia-titolo">
+            <h2 class="v-titolo-3" id="famiglia-tipografia-titolo">{{t:gallery.type.title}}</h2>
+            <div class="v-galleria-banco">
+                <p class="v-occhiello">{{t:gallery.type.eyebrow}}</p>
+                <p class="v-h1">{{t:gallery.type.display}}</p>
+                <p class="v-titolo">{{t:gallery.type.heading}}</p>
+                <p class="v-titolo-3">{{t:gallery.type.subheading}}</p>
+                <p class="v-lead">{{t:gallery.type.lead}}</p>
+                <p class="v-nota">{{t:gallery.type.note}}</p>
+            </div>
+        </section>
+
+        <section class="v-sezione" id="famiglia-comandi" aria-labelledby="famiglia-comandi-titolo">
+            <h2 class="v-titolo-3" id="famiglia-comandi-titolo">{{t:gallery.actions.title}}</h2>
+            <div class="v-galleria-banco">
+                <div class="v-azioni">
+                    <a class="k-b k-b-principale" href="#famiglia-comandi" data-v-cta>{{t:gallery.actions.primary}}</a>
+                    <a class="k-b k-b-quieto" href="#famiglia-comandi">{{t:gallery.actions.quiet}}</a>
+                    <a class="k-b v-cta-grad" href="#famiglia-comandi" data-v-cta>{{t:gallery.actions.primary}}</a>
+                    <a class="v-link" href="#famiglia-comandi">{{t:gallery.actions.link}}</a>
+                </div>
+                <p class="v-nota">{{t:gallery.actions.states}}</p>
+            </div>
+        </section>
+
+        <section class="v-sezione" id="famiglia-tessere" aria-labelledby="famiglia-tessere-titolo">
+            <h2 class="v-titolo-3" id="famiglia-tessere-titolo">{{t:gallery.tiles.title}}</h2>
+            <div class="v-griglia">
+                <article class="v-riquadro v-riquadro-largo"><div class="v-riquadro-testo"><h3 class="v-titolo-3">{{t:gallery.tiles.wide}}</h3><p class="v-testo">{{t:gallery.tiles.text}}</p></div></article>
+                <article class="v-riquadro v-riquadro-accento"><div class="v-riquadro-testo"><h3 class="v-titolo-3">{{t:gallery.tiles.tall}}</h3><p class="v-testo">{{t:gallery.tiles.text}}</p></div></article>
+                <article class="v-riquadro"><div class="v-riquadro-testo"><h3 class="v-titolo-3">{{t:gallery.tiles.plain}}</h3><p class="v-testo">{{t:gallery.tiles.text}}</p></div></article>
+            </div>
+        </section>
+
+        <section class="v-sezione" id="famiglia-passi" aria-labelledby="famiglia-passi-titolo">
+            <h2 class="v-titolo-3" id="famiglia-passi-titolo">{{t:gallery.steps.title}}</h2>
+            <ol class="v-passi v-galleria-banco">
+                <li class="v-passo" data-attivo><span class="v-passo-num" aria-hidden="true">01</span><h3 class="v-titolo-3">{{t:gallery.steps.first}}</h3><p class="v-testo">{{t:gallery.tiles.text}}</p></li>
+                <li class="v-passo"><span class="v-passo-num" aria-hidden="true">02</span><h3 class="v-titolo-3">{{t:gallery.steps.second}}</h3><p class="v-testo">{{t:gallery.tiles.text}}</p></li>
+            </ol>
+        </section>
+
+        <section class="v-sezione" id="famiglia-numeri" aria-labelledby="famiglia-numeri-titolo">
+            <h2 class="v-titolo-3" id="famiglia-numeri-titolo">{{t:gallery.figures.title}}</h2>
+            <ul class="v-numeri">
+                <li class="v-numero">
+                    <span class="v-numero-cifra"><span data-v-cifra>{{t:gallery.figures.value}}</span></span>
+                    <p class="v-testo">{{t:gallery.figures.label}}</p>
+                    <p class="v-nota">{{t:gallery.figures.source}} <code>{{source:stories}}</code></p>
+                </li>
+            </ul>
+        </section>
+
+        <section class="v-sezione" id="famiglia-punti" aria-labelledby="famiglia-punti-titolo">
+            <h2 class="v-titolo-3" id="famiglia-punti-titolo">{{t:gallery.points.title}}</h2>
+            <div class="v-galleria-banco">
+                <ul class="v-punti">
+                    <li><svg class="v-spunta" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{t:gallery.points.first}}</span></li>
+                    <li><svg class="v-spunta" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{t:gallery.points.second}}</span></li>
+                </ul>
+                <ul class="v-punti v-fatti">
+                    <li><span>{{t:gallery.points.first}}</span></li>
+                    <li><span>{{t:gallery.points.second}}</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="v-sezione" id="famiglia-domande" aria-labelledby="famiglia-domande-titolo">
+            <h2 class="v-titolo-3" id="famiglia-domande-titolo">{{t:gallery.questions.title}}</h2>
+            <div class="v-domande" data-v-domande>
+                <details open>
+                    <summary><span>{{t:gallery.questions.open}}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+                    <p class="v-testo">{{t:gallery.tiles.text}}</p>
+                </details>
+                <details open>
+                    <summary><span>{{t:gallery.questions.closed}}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+                    <p class="v-testo">{{t:gallery.tiles.text}}</p>
+                </details>
+            </div>
+        </section>
+
+        <section class="v-sezione" id="famiglia-media" aria-labelledby="famiglia-media-titolo">
+            <h2 class="v-titolo-3" id="famiglia-media-titolo">{{t:gallery.media.title}}</h2>
+            <div class="v-galleria-media">
+                <div class="v-finestra-app" data-telefono>
+                    <div class="v-finestra-barra" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <div class="v-finestra-contenuto">
+                        <div class="v-schermo">
+                            <picture>
+                                <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="/assets/img/prodotto/quadro-dark-alto.webp" width="780" height="1440">
+                                <source media="(prefers-color-scheme: light)" type="image/webp" srcset="/assets/img/prodotto/quadro-light-alto.webp" width="780" height="1440">
+                                <img src="/assets/img/prodotto/quadro-light-alto.png" alt="{{t:opening.shot.alt}}" width="780" height="1440" loading="lazy" decoding="async">
+                            </picture>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+<footer class="v-piede v-contenuto">
+    <div class="v-riga"><p class="v-nota">{{t:gallery.footer}}</p></div>
+</footer>
+</div>
+<script src="/assets/js/landing.js" defer></script>
+</body>
+</html>

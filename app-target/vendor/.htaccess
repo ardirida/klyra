@@ -1,0 +1,15 @@
+# L'elenco delle password diffuse lo legge il codice dal filesystem, mai il web
+# server: servirlo pubblicherebbe l'elenco esatto di quello che l'applicazione
+# rifiuta, cioè direbbe a chi attacca da dove non vale la pena cominciare e,
+# per differenza, che cosa resta accettabile.
+#
+# Dove la radice servita si può spostare, e sul server gestito si può, questa
+# cartella le sta accanto e fuori: non esiste un indirizzo che vi arrivi, e la
+# negazione qui sotto è la seconda linea. Dove la radice non si sposta, questa
+# cartella finisce dentro di essa accanto a index.php, e allora la negazione è
+# l'unica protezione che resta. Il file vale in entrambi i casi, perché non sa
+# in quale dei due si trova.
+#
+# Il web server della produzione non legge questo file: le stesse negazioni
+# vivono nella configurazione del sito, e le due forme si tengono allineate.
+Require all denied

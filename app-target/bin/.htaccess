@@ -1,0 +1,2 @@
+# I comandi non si servono. Su nginx le stesse negazioni stanno nella configurazione del sito.
+Require all denied

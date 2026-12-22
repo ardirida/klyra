@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="{{lingua}}" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{t:document.title}}</title>
+<meta name="description" content="{{t:document.description}}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="{{canonico}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{nome}}">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="{{canonico}}">
+<meta property="og:title" content="{{t:document.title}}">
+<meta property="og:description" content="{{t:document.description}}">
+<meta property="og:image" content="{{origine}}/assets/img/share-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{t:share.image.alt}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{t:document.title}}">
+<meta name="twitter:description" content="{{t:document.description}}">
+<meta name="twitter:image" content="{{origine}}/assets/img/share-card.png">
+<meta name="twitter:image:alt" content="{{t:share.image.alt}}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F1F5F9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#020618">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/font/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/font/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<style>{{cssCritico}}</style>
+<link rel="preload" href="/assets/css/landing.css" as="style" data-lp-foglio>
+<script src="/assets/js/fogli.js" defer></script>
+<noscript><link rel="stylesheet" href="/assets/css/landing.css"></noscript>
+<link rel="stylesheet" href="/assets/css/print.css" media="print">
+<script>{{temaInLinea}}</script>
+<script type="application/ld+json">{{datiStrutturati}}</script>
+</head>
+<body>
+<!-- Lucide 0.575.0 | ISC License | Copyright (c) Lucide Contributors, portions Copyright (c) Cole Bemis (Feather, MIT License) | https://lucide.dev/license -->
+<div class="v-pagina" data-tinta="apertura" data-v-pagina>
+<a class="k-salta k-b k-b-principale" href="#contenuto">{{t:skip.label}}</a>
+<noscript><p class="v-noscript">{{t:noscript.text}}</p></noscript>
+<div class="v-fondo" aria-hidden="true"></div>
+<header class="v-barra" data-v-barra>
+<div class="v-barra-pillola">
+<div class="v-barra-vetro" aria-hidden="true"><div class="k-glass"></div><span class="v-barra-filo"></span></div>
+<a class="v-barra-logo" href="#apertura" aria-label="{{t:bar.home.label}}">{{logoDecorativo}}</a>
+<nav aria-label="{{t:bar.nav.label}}">
+<ul class="v-ancore">
+<li><a href="#come-funziona">{{t:bar.anchor.how}}</a></li>
+<li><a href="#che-cosa-vedi">{{t:bar.anchor.see}}</a></li>
+<li><a href="#perche-e-gratis">{{t:bar.anchor.free}}</a></li>
+<li><a href="#domande">{{t:bar.anchor.questions}}</a></li>
+</ul>
+</nav>
+<div class="v-tema v-barra-tema" role="group" aria-label="{{t:theme.label}}" data-v-tema hidden>
+<button type="button" aria-pressed="true" aria-label="{{t:theme.system}}" title="{{t:theme.system}}" data-v-tema-scelta="system"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></button>
+<button type="button" aria-pressed="false" aria-label="{{t:theme.light}}" title="{{t:theme.light}}" data-v-tema-scelta="light"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+<button type="button" aria-pressed="false" aria-label="{{t:theme.dark}}" title="{{t:theme.dark}}" data-v-tema-scelta="dark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+</div>
+<a class="k-b k-b-principale v-barra-cta" href="/app/accesso" data-v-cta>{{t:bar.action}}</a>
+<button type="button" class="k-b k-b-secondario v-barra-menu" aria-expanded="false" aria-controls="v-menu" data-v-menu-apre hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-v-menu-chiuso><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-v-menu-aperto hidden><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>{{t:bar.menu.label}}</span></button>
+</div>
+</header>
+<button type="button" class="v-menu-velo" tabindex="-1" aria-label="{{t:bar.menu.close}}" data-v-menu-velo hidden></button>
+<div class="v-menu k-glass" id="v-menu" data-v-menu hidden>
+<nav aria-label="{{t:bar.nav.label}}">
+<ul>
+<li><a href="#come-funziona">{{t:bar.anchor.how}}</a></li>
+<li><a href="#che-cosa-vedi">{{t:bar.anchor.see}}</a></li>
+<li><a href="#perche-e-gratis">{{t:bar.anchor.free}}</a></li>
+<li><a href="#domande">{{t:bar.anchor.questions}}</a></li>
+</ul>
+</nav>
+<div class="v-menu-fondo">
+<div class="v-tema v-tema-largo v-menu-tema" role="group" aria-label="{{t:theme.label}}" data-v-tema hidden>
+<button type="button" aria-pressed="true" data-v-tema-scelta="system"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg><span>{{t:theme.system}}</span></button>
+<button type="button" aria-pressed="false" data-v-tema-scelta="light"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span>{{t:theme.light}}</span></button>
+<button type="button" aria-pressed="false" data-v-tema-scelta="dark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><span>{{t:theme.dark}}</span></button>
+</div>
+<a class="k-b k-b-principale" href="/app/accesso" data-v-cta>{{t:bar.action}}</a>
+</div>
+</div>
+<main class="v-contenuto" id="contenuto" tabindex="-1">
+<section class="v-apertura" id="apertura" aria-labelledby="apertura-titolo">
+<div class="v-riga v-apertura-griglia">
+<div class="v-apertura-testo">
+<p class="v-occhiello v-entra m-0" data-k-i="0">{{t:opening.eyebrow}}</p>
+<h1 class="v-h1 v-entra" id="apertura-titolo" data-k-i="1">{{t:opening.title}} <span class="k-grad">{{t:opening.title.accent}}</span></h1>
+<p class="v-lead v-entra v-apertura-lead" data-k-i="2">{{t:opening.lead}}</p>
+<div class="v-entra v-apertura-azioni" data-k-i="3">
+<div class="v-azioni">
+<a class="k-b k-b-principale v-magnete" href="/app/accesso" data-v-cta data-v-magnete>{{t:opening.action}}</a>
+<a class="k-b k-b-quieto" href="#come-funziona">{{t:opening.secondary}}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
+</div>
+<p class="v-nota">{{t:opening.note}}</p>
+</div>
+</div>
+<div class="v-carta v-carta-sporge v-entra k-glass" data-k-i="4">
+<div class="v-finestra-app">
+<div class="v-finestra-barra" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="v-finestra-contenuto">
+<div class="v-schermo" data-sfuma>
+<picture>
+<source media="(min-width: 768px) and (prefers-color-scheme: dark)" type="image/webp" srcset="/assets/img/prodotto/quadro-dark-largo.webp" width="1200" height="750">
+<source media="(max-width: 767px) and (prefers-color-scheme: dark)" type="image/webp" srcset="/assets/img/prodotto/quadro-dark-alto.webp" width="780" height="1440">
+<source media="(min-width: 768px) and (prefers-color-scheme: light)" type="image/webp" srcset="/assets/img/prodotto/quadro-light-largo.webp" width="1200" height="750">
+<source media="(max-width: 767px) and (prefers-color-scheme: light)" type="image/webp" srcset="/assets/img/prodotto/quadro-light-alto.webp" width="780" height="1440">
+<img src="/assets/img/prodotto/quadro-light-alto.png" alt="{{t:opening.shot.alt}}" width="780" height="1440" fetchpriority="high">
+</picture>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="v-sezione" id="la-domanda" aria-labelledby="la-domanda-titolo">
+<div class="v-riga">
+<h2 class="v-domanda-titolo" id="la-domanda-titolo" data-v-domanda>{{t:question.title.before}} <span class="k-grad">{{t:question.title.accent}}</span> {{t:question.title.after}}</h2>
+<p class="v-testo v-domanda-testo">{{t:question.text}}</p>
+</div>
+</section>
+
+<section class="v-sezione" id="come-funziona" aria-labelledby="come-funziona-titolo">
+<div class="v-riga v-meccanismo" data-v-meccanismo>
+<div class="v-meccanismo-fisso">
+<div>
+<p class="v-occhiello">{{t:how.eyebrow}}</p>
+<h2 class="v-titolo" id="come-funziona-titolo">{{t:how.title}} <span class="k-grad">{{t:how.title.accent}}</span></h2>
+</div>
+<div class="v-meccanismo-cornice v-carta k-glass" aria-hidden="true">
+<div class="v-finestra-app" data-telefono>
+<div class="v-finestra-barra" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="v-finestra-contenuto">
+<div class="v-schermo" data-v-altezza="560">
+<div class="v-meccanismo-schermo" data-v-schermo="0" data-attivo>
+<picture>
+<source media="(prefers-color-scheme: dark)" type="image/webp" srcset="/assets/img/prodotto/conti-dark-alto-416.webp 416w, /assets/img/prodotto/conti-dark-alto-650.webp 650w, /assets/img/prodotto/conti-dark-alto.webp 780w" sizes="auto, 100vw" width="780" height="1440">
+<source media="(prefers-color-scheme: light)" type="image/webp" srcset="/assets/img/prodotto/conti-light-alto-416.webp 416w, /assets/img/prodotto/conti-light-alto-650.webp 650w, /assets/img/prodotto/conti-light-alto.webp 780w" sizes="auto, 100vw" width="780" height="1440">
+<img src="/assets/img/prodotto/conti-light-alto.png" alt="" width="780" height="1440" loading="lazy" decoding="async">
+</picture>
+</div>
+<div class="v-meccanismo-schermo" data-v-schermo="1">
+<picture>
+<source media="(prefers-color-scheme: dark)" type="image/webp" srcset="/assets/img/prodotto/movimenti-dark-alto-416.webp 416w, /assets/img/prodotto/movimenti-dark-alto-650.webp 650w, /assets/img/prodotto/movimenti-dark-alto.webp 780w" sizes="auto, 100vw" width="780" height="1440">
+<source media="(prefers-color-scheme: light)" type="image/webp" srcset="/assets/img/prodotto/movimenti-light-alto-416.webp 416w, /assets/img/prodotto/movimenti-light-alto-650.webp 650w, /assets/img/prodotto/movimenti-light-alto.webp 780w" sizes="auto, 100vw" width="780" height="1440">
+<img src="/assets/img/prodotto/movimenti-light-alto.png" alt="" width="780" height="1440" loading="lazy" decoding="async">
+</picture>
+</div>
+<div class="v-meccanismo-schermo" data-v-schermo="2">
+<picture>
+<source media="(prefers-color-scheme: dark)" type="image/webp" srcset="/assets/img/prodotto/stima-dark-alto-416.webp 416w, /assets/img/prodotto/stima-dark-alto-650.webp 650w, /assets/img/prodotto/stima-dark-alto.webp 780w" sizes="auto, 100vw" width="780" height="1440">
+<source media="(prefers-color-scheme: light)" type="image/webp" srcset="/assets/img/prodotto/stima-light-alto-416.webp 416w, /assets/img/prodotto/stima-light-alto-650.webp 650w, /assets/img/prodotto/stima-light-alto.webp 780w" sizes="auto, 100vw" width="780" height="1440">
+<img src="/assets/img/prodotto/stima-light-alto.png" alt="" width="780" height="1440" loading="lazy" decoding="async">
+</picture>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<ol class="v-passi">
+<li class="v-passo" data-passo="0" data-attivo>
+<span class="v-passo-num" aria-hidden="true">01</span>
+<h3 class="v-titolo-3">{{t:how.accounts.title}}</h3>
+<p class="v-testo">{{t:how.accounts.text}}</p>
+<div class="v-passo-schermo">
+<div class="v-finestra-app" data-telefono>
+<div class="v-finestra-barra" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="v-finestra-contenuto">
+<div class="v-schermo" data-v-altezza="520">
+<picture>
+<source media="(prefers-color-scheme: dark)" type="image/webp" srcset="/assets/img/prodotto/conti-dark-alto-416.webp 416w, /assets/img/prodotto/conti-dark-alto-650.webp 650w, /assets/img/prodotto/conti-dark-alto.webp 780w" sizes="auto, 100vw" width="780" height="1440">
+<source media="(prefers-color-scheme: light)" type="image/webp" srcset="/assets/img/prodotto/conti-light-alto-416.webp 416w, /assets/img/prodotto/conti-light-alto-650.webp 650w, /assets/img/prodotto/conti-light-alto.webp 780w" sizes="auto, 100vw" width="780" height="1440">
+<img src="/assets/img/prodotto/conti-light-alto.png" alt="{{t:how.accounts.alt}}" width="780" height="1440" loading="lazy" decoding="async">
+</picture>
+</div>
+</div>
+</div>
+</div>
+</li>
+<li class="v-passo" data-passo="1">
+<span class="v-passo-num" aria-hidden="true">02</span>
+<h3 class="v-titolo-3">{{t:how.recurring.title}}</h3>
+<p class="v-testo">{{t:how.recurring.text}}</p>
+<div class="v-passo-schermo">
+<div class="v-finestra-app" data-telefono>
+<div class="v-finestra-barra" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="v-finestra-contenuto">
+<div class="v-schermo" data-v-altezza="520">
+<picture>
+<source media="(prefers-color-scheme: dark)" type="image/webp" srcset="/assets/img/prodotto/movimenti-dark-alto-416.webp 416w, /assets/img/prodotto/movimenti-dark-alto-650.webp 650w, /assets/img/prodotto/movimenti-dark-alto.webp 780w" sizes="auto, 100vw" width="780" height="1440">
+<source media="(prefers-color-scheme: light)" type="image/webp" srcset="/assets/img/prodotto/movimenti-light-alto-416.webp 416w, /assets/img/prodotto/movimenti-light-alto-650.webp 650w, /assets/img/prodotto/movimenti-light-alto.webp 780w" sizes="auto, 100vw" width="780" height="1440">
+<img src="/assets/img/prodotto/movimenti-light-alto.png" alt="{{t:how.recurring.alt}}" width="780" height="1440" loading="lazy" decoding="async">
+</picture>
+</div>
+</div>
+</div>
+</div>
+</li>
+<li class="v-passo" data-passo="2">
+<span class="v-passo-num" aria-hidden="true">03</span>
+<h3 class="v-titolo-3">{{t:how.projection.title}}</h3>
+<p class="v-testo">{{t:how.projection.text}}</p>
+<div class="v-passo-schermo">
+<div class="v-finestra-app" data-telefono>
+<div class="v-finestra-barra" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="v-finestra-contenuto">
+<div class="v-schermo" data-v-altezza="520">
+<picture>
+<source media="(prefers-color-scheme: dark)" type="image/webp" srcset="/assets/img/prodotto/stima-dark-alto-416.webp 416w, /assets/img/prodotto/stima-dark-alto-650.webp 650w, /assets/img/prodotto/stima-dark-alto.webp 780w" sizes="auto, 100vw" width="780" height="1440">
+<source media="(prefers-color-scheme: light)" type="image/webp" srcset="/assets/img/prodotto/stima-light-alto-416.webp 416w, /assets/img/prodotto/stima-light-alto-650.webp 650w, /assets/img/prodotto/stima-light-alto.webp 780w" sizes="auto, 100vw" width="780" height="1440">
+<img src="/assets/img/prodotto/stima-light-alto.png" alt="{{t:how.projection.alt}}" width="780" height="1440" loading="lazy" decoding="async">
+</picture>
+</div>
+</div>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</section>
+
+<section class="v-sezione" id="che-cosa-vedi" aria-labelledby="che-cosa-vedi-titolo">
+<div class="v-riga">
+<p class="v-occhiello">{{t:inside.eyebrow}}</p>
+<h2 class="v-titolo v-titolo-stretto" id="che-cosa-vedi-titolo">{{t:inside.title}} <span class="k-grad">{{t:inside.title.accent}}</span></h2>
+<div class="v-griglia" data-v-osserva>
+<article class="v-riquadro v-sale v-riquadro-madre" data-k-i="0">
+<div class="v-riquadro-testo">
+<h3 class="v-titolo-3">{{t:inside.runway.title}}</h3>
+<p class="v-testo">{{t:inside.runway.text}}</p>
+</div>
+<div class="v-riquadro-schermo">
+<div class="v-finestra-app" data-telefono>
+<div class="v-finestra-barra" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="v-finestra-contenuto">
+<div class="v-schermo" data-sfuma data-v-altezza="640">
+<picture>
+<source media="(prefers-color-scheme: dark)" type="image/webp" srcset="/assets/img/prodotto/quadro-dark-alto.webp" width="780" height="1440">
+<source media="(prefers-color-scheme: light)" type="image/webp" srcset="/assets/img/prodotto/quadro-light-alto.webp" width="780" height="1440">
+<img src="/assets/img/prodotto/quadro-light-alto.png" alt="{{t:inside.runway.alt}}" width="780" height="1440" loading="lazy" decoding="async">
+</picture>
+</div>
+</div>
+</div>
+</div>
+</article>
+<article class="v-riquadro v-sale v-riquadro-alto" data-k-i="1">
+<div class="v-riquadro-testo">
+<h3 class="v-titolo-3">{{t:inside.scenarios.title}}</h3>
+<p class="v-testo">{{t:inside.scenarios.text}}</p>
+</div>
+<div class="v-riquadro-schermo">
+<div class="v-finestra-app" data-telefono>
+<div class="v-finestra-barra" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="v-finestra-contenuto">
+<div class="v-schermo" data-v-altezza="720">
+<picture>
+<source media="(prefers-color-scheme: dark)" type="image/webp" srcset="/assets/img/prodotto/scenari-dark-alto.webp" width="780" height="1440">
+<source media="(prefers-color-scheme: light)" type="image/webp" srcset="/assets/img/prodotto/scenari-light-alto.webp" width="780" height="1440">
+<img src="/assets/img/prodotto/scenari-light-alto.png" alt="{{t:inside.scenarios.alt}}" width="780" height="1440" loading="lazy" decoding="async">
+</picture>
+</div>
+</div>
+</div>
+</div>
+</article>
+<article class="v-riquadro v-sale v-riquadro-obiettivi" data-k-i="2">
+<div class="v-riquadro-testo">
+<h3 class="v-titolo-3">{{t:inside.goals.title}}</h3>
+<p class="v-testo">{{t:inside.goals.text}}</p>
+</div>
+<div class="v-riquadro-schermo">
+<div class="v-finestra-app" data-telefono>
+<div class="v-finestra-barra" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="v-finestra-contenuto">
+<div class="v-schermo" data-v-altezza="520">
+<picture>
+<source media="(prefers-color-scheme: dark)" type="image/webp" srcset="/assets/img/prodotto/obiettivi-dark-alto.webp" width="780" height="1440">
+<source media="(prefers-color-scheme: light)" type="image/webp" srcset="/assets/img/prodotto/obiettivi-light-alto.webp" width="780" height="1440">
+<img src="/assets/img/prodotto/obiettivi-light-alto.png" alt="{{t:inside.goals.alt}}" width="780" height="1440" loading="lazy" decoding="async">
+</picture>
+</div>
+</div>
+</div>
+</div>
+</article>
+<article class="v-riquadro v-sale v-riquadro-accento" data-k-i="3">
+<div class="v-riquadro-testo">
+<h3 class="v-titolo-3">{{t:inside.loans.title}}</h3>
+<p class="v-testo">{{t:inside.loans.text}}</p>
+</div>
+</article>
+<article class="v-riquadro v-sale v-riquadro-largo" data-k-i="4">
+<div class="v-riquadro-testo">
+<h3 class="v-titolo-3">{{t:inside.estimates.title}}</h3>
+<p class="v-testo">{{t:inside.estimates.text}}</p>
+</div>
+<div class="v-riquadro-schermo">
+<div class="v-finestra-app" data-telefono>
+<div class="v-finestra-barra" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="v-finestra-contenuto">
+<div class="v-schermo" data-v-stretto="480">
+<picture>
+<source media="(min-width: 1024px) and (prefers-color-scheme: dark)" type="image/webp" srcset="/assets/img/prodotto/stima-dark-medio.webp" width="1520" height="960">
+<source media="(max-width: 1023px) and (prefers-color-scheme: dark)" type="image/webp" srcset="/assets/img/prodotto/stima-dark-alto.webp" width="780" height="1440">
+<source media="(min-width: 1024px) and (prefers-color-scheme: light)" type="image/webp" srcset="/assets/img/prodotto/stima-light-medio.webp" width="1520" height="960">
+<source media="(max-width: 1023px) and (prefers-color-scheme: light)" type="image/webp" srcset="/assets/img/prodotto/stima-light-alto.webp" width="780" height="1440">
+<img src="/assets/img/prodotto/stima-light-alto.png" alt="{{t:inside.estimates.alt}}" width="780" height="1440" loading="lazy" decoding="async">
+</picture>
+</div>
+</div>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<section class="v-sezione" id="dentro-il-numero" aria-labelledby="dentro-il-numero-titolo">
+<h2 class="sr-only" id="dentro-il-numero-titolo">{{t:detail.title}}</h2>
+<div class="v-riga v-blocchi">
+<div class="v-blocco" data-v-osserva>
+<div class="v-sale v-blocco-testo">
+<p class="v-occhiello">{{t:detail.scenarios.eyebrow}}</p>
+<h3 class="v-titolo v-titolo-2 v-blocco-titolo">{{t:detail.scenarios.title}} <span class="k-grad">{{t:detail.scenarios.title.accent}}</span></h3>
+<p class="v-testo">{{t:detail.scenarios.text}}</p>
+</div>
+<div class="v-sale" data-k-i="2">
+<div class="v-finestra-app">
+<div class="v-finestra-barra" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="v-finestra-contenuto">
+<div class="v-schermo" data-v-stretto="480">
+<picture>
+<source media="(min-width: 768px) and (prefers-color-scheme: dark)" type="image/webp" srcset="/assets/img/prodotto/scenari-dark-medio.webp" width="1520" height="960">
+<source media="(max-width: 767px) and (prefers-color-scheme: dark)" type="image/webp" srcset="/assets/img/prodotto/scenari-dark-alto.webp" width="780" height="1440">
+<source media="(min-width: 768px) and (prefers-color-scheme: light)" type="image/webp" srcset="/assets/img/prodotto/scenari-light-medio.webp" width="1520" height="960">
+<source media="(max-width: 767px) and (prefers-color-scheme: light)" type="image/webp" srcset="/assets/img/prodotto/scenari-light-alto.webp" width="780" height="1440">
+<img src="/assets/img/prodotto/scenari-light-alto.png" alt="{{t:detail.scenarios.alt}}" width="780" height="1440" loading="lazy" decoding="async">
+</picture>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="v-blocco" data-v-osserva>
+<div class="v-sale v-blocco-testo">
+<p class="v-occhiello">{{t:detail.goals.eyebrow}}</p>
+<h3 class="v-titolo v-titolo-2 v-blocco-titolo">{{t:detail.goals.title}} <span class="k-grad">{{t:detail.goals.title.accent}}</span> {{t:detail.goals.title.after}}</h3>
+<p class="v-testo">{{t:detail.goals.text}}</p>
+</div>
+<div class="v-sale" data-k-i="2">
+<div class="v-finestra-app">
+<div class="v-finestra-barra" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="v-finestra-contenuto">
+<div class="v-schermo" data-v-stretto="480">
+<picture>
+<source media="(min-width: 768px) and (prefers-color-scheme: dark)" type="image/webp" srcset="/assets/img/prodotto/obiettivi-dark-medio.webp" width="1520" height="960">
+<source media="(max-width: 767px) and (prefers-color-scheme: dark)" type="image/webp" srcset="/assets/img/prodotto/obiettivi-dark-alto.webp" width="780" height="1440">
+<source media="(min-width: 768px) and (prefers-color-scheme: light)" type="image/webp" srcset="/assets/img/prodotto/obiettivi-light-medio.webp" width="1520" height="960">
+<source media="(max-width: 767px) and (prefers-color-scheme: light)" type="image/webp" srcset="/assets/img/prodotto/obiettivi-light-alto.webp" width="780" height="1440">
+<img src="/assets/img/prodotto/obiettivi-light-alto.png" alt="{{t:detail.goals.alt}}" width="780" height="1440" loading="lazy" decoding="async">
+</picture>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="v-blocco" data-v-osserva>
+<div class="v-sale v-blocco-testo">
+<p class="v-occhiello">{{t:detail.limit.eyebrow}}</p>
+<h3 class="v-titolo v-titolo-2 v-blocco-titolo">{{t:detail.limit.title}} <span class="k-grad">{{t:detail.limit.title.accent}}</span></h3>
+<p class="v-testo">{{t:detail.limit.text}}</p>
+</div>
+<div class="v-sale" data-k-i="2">
+<div class="v-finestra-app">
+<div class="v-finestra-barra" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="v-finestra-contenuto">
+<div class="v-schermo" data-v-stretto="480">
+<picture>
+<source media="(min-width: 768px) and (prefers-color-scheme: dark)" type="image/webp" srcset="/assets/img/prodotto/stima-dark-medio.webp" width="1520" height="960">
+<source media="(max-width: 767px) and (prefers-color-scheme: dark)" type="image/webp" srcset="/assets/img/prodotto/stima-dark-alto.webp" width="780" height="1440">
+<source media="(min-width: 768px) and (prefers-color-scheme: light)" type="image/webp" srcset="/assets/img/prodotto/stima-light-medio.webp" width="1520" height="960">
+<source media="(max-width: 767px) and (prefers-color-scheme: light)" type="image/webp" srcset="/assets/img/prodotto/stima-light-alto.webp" width="780" height="1440">
+<img src="/assets/img/prodotto/stima-light-alto.png" alt="{{t:detail.limit.alt}}" width="780" height="1440" loading="lazy" decoding="async">
+</picture>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="v-sezione" id="come-e-fatto" aria-labelledby="come-e-fatto-titolo">
+<div class="v-riga">
+<p class="v-occhiello">{{t:made.eyebrow}}</p>
+<h2 class="v-titolo v-titolo-medio" id="come-e-fatto-titolo">{{t:made.title}} <span class="k-grad">{{t:made.title.accent}}</span></h2>
+<ul class="v-numeri" data-v-osserva>
+<li class="v-numero v-sale" data-k-i="0">
+<span class="v-numero-cifra"><span class="sr-only">{{t:made.minutes.value}} {{t:made.minutes.unit}}</span><span aria-hidden="true"><span data-v-cifra>{{t:made.minutes.value}}</span><small>{{t:made.minutes.unit}}</small></span></span>
+<p class="v-testo">{{t:made.minutes.text}}</p>
+</li>
+<li class="v-numero v-sale" data-k-i="1">
+<span class="v-numero-cifra"><span class="sr-only">{{t:made.years.value}} {{t:made.years.unit}}</span><span aria-hidden="true"><span data-v-cifra>{{t:made.years.value}}</span><small>{{t:made.years.unit}}</small></span></span>
+<p class="v-testo">{{t:made.years.text}}</p>
+</li>
+<li class="v-numero v-sale" data-k-i="2">
+<span class="v-numero-cifra"><span class="sr-only">{{t:made.stories.value}}</span><span aria-hidden="true"><span data-v-cifra>{{t:made.stories.value}}</span></span></span>
+<p class="v-testo">{{t:made.stories.text}}</p>
+</li>
+<li class="v-numero v-sale" data-k-i="3">
+<span class="v-numero-cifra"><span class="sr-only">0 {{t:made.cost.unit}}</span><span aria-hidden="true"><span data-v-cifra>0</span><small>{{t:made.cost.unit}}</small></span></span>
+<p class="v-testo">{{t:made.cost.text}}</p>
+</li>
+<li class="v-numero v-sale" data-k-i="4">
+<span class="v-numero-cifra"><span class="sr-only">0</span><span aria-hidden="true"><span data-v-cifra>0</span></span></span>
+<p class="v-testo">{{t:made.banks.text}}</p>
+</li>
+<li class="v-numero v-sale" data-k-i="5">
+<span class="v-numero-cifra"><span class="sr-only">0</span><span aria-hidden="true"><span data-v-cifra>0</span></span></span>
+<p class="v-testo">{{t:made.shared.text}}</p>
+</li>
+</ul>
+</div>
+</section>
+
+<section class="v-sezione" id="perche-e-gratis" aria-labelledby="perche-e-gratis-titolo">
+<div class="v-riga v-diviso">
+<div class="v-diviso-testa">
+<div>
+<p class="v-occhiello">{{t:free.eyebrow}}</p>
+<h2 class="v-titolo" id="perche-e-gratis-titolo">{{t:free.title}} <span class="k-grad">{{t:free.title.accent}}</span></h2>
+</div>
+<p class="v-testo">{{t:free.text}}</p>
+</div>
+<ul class="v-punti" data-v-osserva>
+<li class="v-sale" data-k-i="0"><svg class="v-spunta" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{t:free.card.text}}</span></li>
+<li class="v-sale" data-k-i="1"><svg class="v-spunta" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{t:free.trial.text}}</span></li>
+<li class="v-sale" data-k-i="2"><svg class="v-spunta" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{t:free.data.text}}</span></li>
+<li class="v-sale" data-k-i="3"><svg class="v-spunta" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{t:free.end.text}}</span></li>
+</ul>
+</div>
+</section>
+
+<section class="v-sezione" id="sicurezza-e-privacy" aria-labelledby="sicurezza-e-privacy-titolo">
+<div class="v-riga v-diviso">
+<div class="v-diviso-testa">
+<div>
+<p class="v-occhiello">{{t:safety.eyebrow}}</p>
+<h2 class="v-titolo" id="sicurezza-e-privacy-titolo">{{t:safety.title}} <span class="k-grad">{{t:safety.title.accent}}</span> {{t:safety.title.after}}</h2>
+</div>
+<p><a class="v-link" href="/informativa">{{t:safety.link}}</a></p>
+</div>
+<ul class="v-punti v-fatti" data-v-osserva>
+<li class="v-sale" data-k-i="0"><span>{{t:safety.factor.text}}</span></li>
+<li class="v-sale" data-k-i="1"><span>{{t:safety.audit.text}}</span></li>
+<li class="v-sale" data-k-i="2"><span>{{t:safety.backup.text}}</span></li>
+<li class="v-sale" data-k-i="3"><span>{{t:safety.third.text}}</span></li>
+</ul>
+</div>
+</section>
+
+<section class="v-sezione" id="domande" aria-labelledby="domande-titolo">
+<div class="v-riga v-diviso">
+<div>
+<p class="v-occhiello">{{t:questions.eyebrow}}</p>
+<h2 class="v-titolo" id="domande-titolo">{{t:questions.title}} <span class="k-grad">{{t:questions.title.accent}}</span></h2>
+</div>
+<div class="v-domande" data-v-domande>
+<details open>
+<summary><span>{{t:questions.bank.summary}}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+<p class="v-testo">{{t:questions.bank.text}}</p>
+</details>
+<details open>
+<summary><span>{{t:questions.start.summary}}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+<p class="v-testo">{{t:questions.start.text}}</p>
+</details>
+<details open>
+<summary><span>{{t:questions.free.summary}}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+<p class="v-testo">{{t:questions.free.text}}</p>
+</details>
+<details open>
+<summary><span>{{t:questions.data.summary}}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+<p class="v-testo">{{t:questions.data.text}}</p>
+</details>
+<details open>
+<summary><span>{{t:questions.export.summary}}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+<p class="v-testo">{{t:questions.export.text}}</p>
+</details>
+<details open>
+<summary><span>{{t:questions.phone.summary}}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+<p class="v-testo">{{t:questions.phone.text}}</p>
+</details>
+<details open>
+<summary><span>{{t:questions.trust.summary}}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+<p class="v-testo">{{t:questions.trust.text}}</p>
+</details>
+</div>
+</div>
+</section>
+
+<section class="v-sezione" id="chiusura" aria-labelledby="chiusura-titolo">
+<div class="v-riga">
+<div class="v-chiusura-pannello" data-v-osserva>
+<p class="v-occhiello v-sale m-0">{{t:closing.eyebrow}}</p>
+<h2 class="v-titolo v-sale v-titolo-stretto" id="chiusura-titolo" data-k-i="1">{{t:closing.title}} <span class="k-grad">{{t:closing.title.accent}}</span></h2>
+<p class="v-testo v-sale" data-k-i="2">{{t:closing.text}}</p>
+<div class="v-sale v-chiusura-azioni" data-k-i="3">
+<a class="k-b v-cta-grad" href="/app/accesso" data-v-cta>{{t:closing.action}}</a>
+<p class="v-nota">{{t:closing.note}}</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="v-piede v-contenuto" id="piede">
+<div class="v-riga">
+<div class="v-piede-griglia">
+<div class="v-piede-marca">
+<span class="v-piede-logo">{{logo}}</span>
+<p class="v-testo v-piede-nome">{{t:footer.line}}</p>
+<p class="v-testo">{{t:footer.operator}}</p>
+</div>
+<ul>
+<li><a href="/informativa">{{t:footer.privacy}}</a></li>
+<li><a href="/accessibilita">{{t:footer.accessibility}}</a></li>
+<li><a href="/condizioni">{{t:footer.terms}}</a></li>
+<li><a href="mailto:security@k-lyra.it">{{t:footer.contact}}</a></li>
+</ul>
+</div>
+<div class="v-piede-fondo">
+<p class="v-nota">{{t:footer.rights}}</p>
+<div class="v-tema v-tema-largo v-piede-tema" role="group" aria-label="{{t:theme.label}}" data-v-tema hidden>
+<button type="button" aria-pressed="true" data-v-tema-scelta="system"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg><span>{{t:theme.system}}</span></button>
+<button type="button" aria-pressed="false" data-v-tema-scelta="light"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span>{{t:theme.light}}</span></button>
+<button type="button" aria-pressed="false" data-v-tema-scelta="dark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><span>{{t:theme.dark}}</span></button>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<script src="/assets/js/landing.js" defer></script>
+</body>
+</html>

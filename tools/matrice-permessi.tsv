@@ -1,0 +1,538 @@
+# Chi ottiene che cosa, dichiarato prima di essere eseguito.
+#
+# Lo legge tools/matrice-permessi.php, che senza indirizzo controlla soltanto
+# che questo file copra la tabella delle rotte e il modello dei permessi, e con
+# un indirizzo esegue ogni combinazione contro l'installazione servita e
+# confronta.
+#
+# Le righe che cominciano con il cancelletto sono commenti. Le altre hanno due
+# forme, e le colonne si separano con spazi.
+#
+#   route       <soggetto> <metodo> <percorso> <esito>
+#   permission  <ruolo>    <permesso>          <esito>
+#   field       <ruolo>    <risorsa.campo>     <esito>
+#
+# I tre soggetti delle rotte non sono tre ruoli: il ruolo di chi entra è uno
+# solo, e quello che cambia è il rapporto fra chi chiede e la riga chiesta.
+#
+#   anonymous   nessuna sessione
+#   holder      il conto a cui la riga appartiene
+#   stranger    un altro conto, che chiede lo stesso identificativo
+#
+# Gli esiti di una rotta, come insieme chiuso.
+#
+#   served      la rotta ha risposto, con uno stato della famiglia 200
+#   sign_in     mandato al modulo di accesso con la destinazione appesa
+#   elsewhere   mandato altrove, che è una risposta e non un rifiuto
+#   session     rifiutato perché la sessione manca
+#   origin      rifiutato perché la prova di provenienza non torna
+#   absent      non c'è, per chi ha chiesto: la riga è di un altro, oppure il
+#               percorso esiste solo per chi porta il segreto
+#   gone        il collegamento a uso singolo che il percorso porta non vale
+#               più, e la risposta è la stessa per uno scaduto, uno già usato
+#               e uno mai esistito
+#   method      il percorso c'è e non accetta questo metodo
+#   schema      superata l'autorizzazione, fermato dalla validazione
+#   throttled   rifiutato per frequenza
+#
+# Gli invii portano un campo che nessuno schema dichiara, quindi si fermano
+# sulla validazione. Poiché la validazione viene dopo l'autorizzazione, schema
+# vuol dire che l'autorizzazione ha lasciato passare, ed è il motivo per cui
+# questo comando si esegue quante volte si vuole senza cambiare le righe di
+# nessuno.
+#
+# Gli esiti di una coppia di ruolo e permesso.
+#
+#   granted     il ruolo porta il permesso e il deposito lascia fare
+#   denied      il ruolo non lo porta e il deposito rifiuta
+#
+# Gli esiti di una coppia di ruolo e campo riservato: dentro una risorsa che
+# il ruolo legge, se un suo campo gli arriva oppure no. Con un indirizzo il
+# comando chiede la pagina che porta quella risorsa una volta per ruolo, con
+# un membro fatto entrare nello spazio del titolare come ospite e poi come
+# proprietario a tempo, e cerca nella risposta grezza il valore del campo:
+# presente per chi lo riceve, assente per chi no.
+#
+#   visible     il campo arriva al ruolo
+#   hidden      il campo non arriva al ruolo, e non arriva vuoto: manca
+
+route     anonymous GET  /                              sign_in
+route     holder    GET  /                              served
+route     stranger  GET  /                              served
+route     anonymous GET  /accesso                       served
+route     holder    GET  /accesso                       elsewhere
+route     stranger  GET  /accesso                       elsewhere
+route     anonymous POST /accesso                       schema
+route     holder    POST /accesso                       schema
+route     stranger  POST /accesso                       schema
+route     anonymous POST /accesso/chiave                 schema
+route     holder    POST /accesso/chiave                 schema
+route     stranger  POST /accesso/chiave                 schema
+route     anonymous GET  /impostazioni                  sign_in
+route     holder    GET  /impostazioni                  served
+route     stranger  GET  /impostazioni                  served
+route     anonymous POST /impostazioni/salva            sign_in
+route     holder    POST /impostazioni/salva            schema
+route     stranger  POST /impostazioni/salva            schema
+route     anonymous POST /impostazioni/aspetto          sign_in
+route     holder    POST /impostazioni/aspetto          schema
+route     stranger  POST /impostazioni/aspetto          schema
+route     anonymous POST /impostazioni/nome             sign_in
+route     holder    POST /impostazioni/nome             schema
+route     stranger  POST /impostazioni/nome             schema
+route     anonymous POST /impostazioni/riservatezza     sign_in
+route     holder    POST /impostazioni/riservatezza     schema
+route     stranger  POST /impostazioni/riservatezza     schema
+route     anonymous POST /impostazioni/quadro           sign_in
+route     holder    POST /impostazioni/quadro           schema
+route     stranger  POST /impostazioni/quadro           schema
+route     anonymous POST /impostazioni/indirizzo        sign_in
+route     holder    POST /impostazioni/indirizzo        schema
+route     stranger  POST /impostazioni/indirizzo        schema
+route     anonymous GET  /indirizzo/:token              gone
+route     holder    GET  /indirizzo/:token              gone
+route     stranger  GET  /indirizzo/:token              gone
+route     anonymous POST /indirizzo/:token              schema
+route     holder    POST /indirizzo/:token              schema
+route     stranger  POST /indirizzo/:token              schema
+route     anonymous GET  /riprendi/:token               gone
+route     holder    GET  /riprendi/:token               gone
+route     stranger  GET  /riprendi/:token               gone
+route     anonymous POST /riprendi/:token               schema
+route     holder    POST /riprendi/:token               schema
+route     stranger  POST /riprendi/:token               schema
+route     anonymous POST /verifica/:token               schema
+route     holder    POST /verifica/:token               schema
+route     stranger  POST /verifica/:token               schema
+route     anonymous POST /impostazioni/esportazione     sign_in
+route     holder    POST /impostazioni/esportazione     schema
+route     stranger  POST /impostazioni/esportazione     schema
+route     anonymous GET  /impostazioni/chiusura         sign_in
+route     holder    GET  /impostazioni/chiusura         served
+route     stranger  GET  /impostazioni/chiusura         served
+route     anonymous POST /impostazioni/chiusura         sign_in
+route     holder    POST /impostazioni/chiusura         schema
+route     stranger  POST /impostazioni/chiusura         schema
+route     anonymous GET  /riapertura/:token             gone
+route     holder    GET  /riapertura/:token             gone
+route     stranger  GET  /riapertura/:token             gone
+route     anonymous POST /riapertura/:token             schema
+route     holder    POST /riapertura/:token             schema
+route     stranger  POST /riapertura/:token             schema
+route     anonymous GET  /profilo                       sign_in
+route     holder    GET  /profilo                       served
+route     stranger  GET  /profilo                       served
+route     anonymous POST /profilo/password              sign_in
+route     holder    POST /profilo/password              schema
+route     stranger  POST /profilo/password              schema
+route     anonymous POST /uscita                        sign_in
+route     holder    POST /uscita                        schema
+route     stranger  POST /uscita                        schema
+route     anonymous GET  /sessione                      sign_in
+route     holder    GET  /sessione                      served
+route     stranger  GET  /sessione                      served
+route     anonymous GET  /profilo/sessioni              sign_in
+route     holder    GET  /profilo/sessioni              served
+route     stranger  GET  /profilo/sessioni              served
+route     anonymous GET  /profilo/registro              sign_in
+route     holder    GET  /profilo/registro              served
+route     stranger  GET  /profilo/registro              served
+route     anonymous GET  /cerca                         sign_in
+route     holder    GET  /cerca                         served
+route     stranger  GET  /cerca                         served
+route     anonymous GET  /avvio                         sign_in
+route     holder    GET  /avvio                         served
+route     stranger  GET  /avvio                         served
+route     anonymous POST /avvio/reddito                 sign_in
+route     holder    POST /avvio/reddito                 schema
+route     stranger  POST /avvio/reddito                 schema
+route     anonymous POST /avvio/conto                   sign_in
+route     holder    POST /avvio/conto                   schema
+route     stranger  POST /avvio/conto                   schema
+route     anonymous POST /avvio/spesa                   sign_in
+route     holder    POST /avvio/spesa                   schema
+route     stranger  POST /avvio/spesa                   schema
+route     anonymous POST /avvio/esempi                  sign_in
+route     holder    POST /avvio/esempi                  schema
+route     stranger  POST /avvio/esempi                  schema
+route     anonymous POST /avvio/togli-esempi            sign_in
+route     holder    POST /avvio/togli-esempi            schema
+route     stranger  POST /avvio/togli-esempi            schema
+route     anonymous GET  /versione                      sign_in
+route     holder    GET  /versione                      absent
+route     stranger  GET  /versione                      absent
+route     anonymous GET  /stato                         served
+route     holder    GET  /stato                         served
+route     stranger  GET  /stato                         served
+route     anonymous GET  /stato/completo                served
+route     holder    GET  /stato/completo                served
+route     stranger  GET  /stato/completo                served
+route     anonymous GET  /diagnostica                   sign_in
+route     holder    GET  /diagnostica                   absent
+route     stranger  GET  /diagnostica                   absent
+route     anonymous GET  /metriche                      sign_in
+route     holder    GET  /metriche                      absent
+route     stranger  GET  /metriche                      absent
+route     anonymous POST /metriche/rilievo              sign_in
+route     holder    POST /metriche/rilievo              schema
+route     stranger  POST /metriche/rilievo              schema
+route     anonymous POST /violazioni                    schema
+route     holder    POST /violazioni                    schema
+route     stranger  POST /violazioni                    schema
+route     anonymous POST /profilo/sessioni/revoca       sign_in
+route     holder    POST /profilo/sessioni/revoca       schema
+route     stranger  POST /profilo/sessioni/revoca       schema
+route     anonymous POST /profilo/sessioni/tutte        sign_in
+route     holder    POST /profilo/sessioni/tutte        schema
+route     stranger  POST /profilo/sessioni/tutte        schema
+route     anonymous POST /profilo/sessioni/tetto        sign_in
+route     holder    POST /profilo/sessioni/tetto        schema
+route     stranger  POST /profilo/sessioni/tetto        schema
+route     anonymous GET  /revoca/:token                 gone
+route     holder    GET  /revoca/:token                 gone
+route     stranger  GET  /revoca/:token                 gone
+route     anonymous POST /revoca/:token                 schema
+route     holder    POST /revoca/:token                 schema
+route     stranger  POST /revoca/:token                 schema
+route     anonymous GET  /conti                         sign_in
+route     holder    GET  /conti                         served
+route     stranger  GET  /conti                         served
+route     anonymous POST /conti                         sign_in
+route     holder    POST /conti                         schema
+route     stranger  POST /conti                         schema
+route     anonymous POST /conti/salva                   sign_in
+route     holder    POST /conti/salva                   schema
+route     stranger  POST /conti/salva                   schema
+route     anonymous POST /conti/archivia                sign_in
+route     holder    POST /conti/archivia                schema
+route     stranger  POST /conti/archivia                schema
+route     anonymous POST /conti/ripristina              sign_in
+route     holder    POST /conti/ripristina              schema
+route     stranger  POST /conti/ripristina              schema
+route     anonymous POST /conti/saldi                   sign_in
+route     holder    POST /conti/saldi                   schema
+route     stranger  POST /conti/saldi                   schema
+route     anonymous POST /conti/vista                   sign_in
+route     holder    POST /conti/vista                   schema
+route     stranger  POST /conti/vista                   schema
+route     anonymous POST /conti/vista/togli             sign_in
+route     holder    POST /conti/vista/togli             schema
+route     stranger  POST /conti/vista/togli             schema
+route     anonymous GET  /conti/:id                     sign_in
+route     holder    GET  /conti/:id                     served
+route     stranger  GET  /conti/:id                     absent
+route     anonymous GET  /obiettivi                     sign_in
+route     holder    GET  /obiettivi                     served
+route     stranger  GET  /obiettivi                     served
+route     anonymous POST /obiettivi                     sign_in
+route     holder    POST /obiettivi                     schema
+route     stranger  POST /obiettivi                     schema
+route     anonymous POST /obiettivi/salva               sign_in
+route     holder    POST /obiettivi/salva               schema
+route     stranger  POST /obiettivi/salva               schema
+route     anonymous POST /obiettivi/stato               sign_in
+route     holder    POST /obiettivi/stato               schema
+route     stranger  POST /obiettivi/stato               schema
+route     anonymous POST /obiettivi/elimina             sign_in
+route     holder    POST /obiettivi/elimina             schema
+route     stranger  POST /obiettivi/elimina             schema
+route     anonymous GET  /obiettivi/:id                 sign_in
+route     holder    GET  /obiettivi/:id                 served
+route     stranger  GET  /obiettivi/:id                 absent
+route     anonymous GET  /scenari                       sign_in
+route     holder    GET  /scenari                       served
+route     stranger  GET  /scenari                       served
+route     anonymous POST /scenari                       sign_in
+route     holder    POST /scenari                       schema
+route     stranger  POST /scenari                       schema
+route     anonymous GET  /scenari/confronto             sign_in
+route     holder    GET  /scenari/confronto             served
+route     stranger  GET  /scenari/confronto             served
+route     anonymous POST /scenari/salva                 sign_in
+route     holder    POST /scenari/salva                 schema
+route     stranger  POST /scenari/salva                 schema
+route     anonymous POST /scenari/elimina               sign_in
+route     holder    POST /scenari/elimina               schema
+route     stranger  POST /scenari/elimina               schema
+route     anonymous GET  /scenari/:id                   sign_in
+route     holder    GET  /scenari/:id                   served
+route     stranger  GET  /scenari/:id                   absent
+route     anonymous GET  /finanziamenti                 sign_in
+route     holder    GET  /finanziamenti                 served
+route     stranger  GET  /finanziamenti                 served
+route     anonymous POST /finanziamenti                 sign_in
+route     holder    POST /finanziamenti                 schema
+route     stranger  POST /finanziamenti                 schema
+route     anonymous POST /finanziamenti/salva           sign_in
+route     holder    POST /finanziamenti/salva           schema
+route     stranger  POST /finanziamenti/salva           schema
+route     anonymous POST /finanziamenti/elimina         sign_in
+route     holder    POST /finanziamenti/elimina         schema
+route     stranger  POST /finanziamenti/elimina         schema
+route     anonymous POST /finanziamenti/rata            sign_in
+route     holder    POST /finanziamenti/rata            schema
+route     stranger  POST /finanziamenti/rata            schema
+route     anonymous GET  /finanziamenti/:id             sign_in
+route     holder    GET  /finanziamenti/:id             served
+route     stranger  GET  /finanziamenti/:id             absent
+route     anonymous GET  /risparmio                     sign_in
+route     holder    GET  /risparmio                     served
+route     stranger  GET  /risparmio                     served
+route     anonymous GET  /cestino                       sign_in
+route     holder    GET  /cestino                       served
+route     stranger  GET  /cestino                       served
+route     anonymous POST /cestino/ripristina            sign_in
+route     holder    POST /cestino/ripristina            schema
+route     stranger  POST /cestino/ripristina            schema
+route     anonymous POST /cestino/ripristina-scelte     sign_in
+route     holder    POST /cestino/ripristina-scelte     schema
+route     stranger  POST /cestino/ripristina-scelte     schema
+route     anonymous GET  /movimenti                     sign_in
+route     holder    GET  /movimenti                     served
+route     stranger  GET  /movimenti                     served
+route     anonymous POST /movimenti                     sign_in
+route     holder    POST /movimenti                     schema
+route     stranger  POST /movimenti                     schema
+route     anonymous POST /movimenti/salva               sign_in
+route     holder    POST /movimenti/salva               schema
+route     stranger  POST /movimenti/salva               schema
+route     anonymous POST /movimenti/stato               sign_in
+route     holder    POST /movimenti/stato               schema
+route     stranger  POST /movimenti/stato               schema
+route     anonymous POST /movimenti/necessita           sign_in
+route     holder    POST /movimenti/necessita           schema
+route     stranger  POST /movimenti/necessita           schema
+route     anonymous POST /movimenti/non-stipendio       sign_in
+route     holder    POST /movimenti/non-stipendio       schema
+route     stranger  POST /movimenti/non-stipendio       schema
+route     anonymous POST /movimenti/importo             sign_in
+route     holder    POST /movimenti/importo             schema
+route     stranger  POST /movimenti/importo             schema
+route     anonymous POST /movimenti/elimina             sign_in
+route     holder    POST /movimenti/elimina             schema
+route     stranger  POST /movimenti/elimina             schema
+route     anonymous POST /movimenti/vista               sign_in
+route     holder    POST /movimenti/vista               schema
+route     stranger  POST /movimenti/vista               schema
+route     anonymous POST /movimenti/vista/togli         sign_in
+route     holder    POST /movimenti/vista/togli         schema
+route     stranger  POST /movimenti/vista/togli         schema
+route     anonymous GET  /movimenti/tabella             sign_in
+route     holder    GET  /movimenti/tabella             served
+route     stranger  GET  /movimenti/tabella             served
+route     anonymous GET  /movimenti/importazione/modello sign_in
+route     holder    GET  /movimenti/importazione/modello served
+route     stranger  GET  /movimenti/importazione/modello served
+route     anonymous GET  /movimenti/importazione        sign_in
+route     holder    GET  /movimenti/importazione        served
+route     stranger  GET  /movimenti/importazione        served
+route     anonymous POST /movimenti/importazione        sign_in
+route     holder    POST /movimenti/importazione        schema
+route     stranger  POST /movimenti/importazione        schema
+route     anonymous GET  /movimenti/:id                 sign_in
+route     holder    GET  /movimenti/:id                 served
+route     stranger  GET  /movimenti/:id                 absent
+route     anonymous GET  /accesso/codice                elsewhere
+route     holder    GET  /accesso/codice                elsewhere
+route     stranger  GET  /accesso/codice                elsewhere
+route     anonymous POST /accesso/codice                schema
+route     holder    POST /accesso/codice                schema
+route     stranger  POST /accesso/codice                schema
+route     anonymous GET  /profilo/secondo-fattore       sign_in
+route     holder    GET  /profilo/secondo-fattore       served
+route     stranger  GET  /profilo/secondo-fattore       served
+route     anonymous POST /profilo/secondo-fattore       sign_in
+route     holder    POST /profilo/secondo-fattore       schema
+route     stranger  POST /profilo/secondo-fattore       schema
+route     anonymous POST /profilo/secondo-fattore/conferma sign_in
+route     holder    POST /profilo/secondo-fattore/conferma schema
+route     stranger  POST /profilo/secondo-fattore/conferma schema
+route     anonymous POST /profilo/secondo-fattore/rimuovi sign_in
+route     holder    POST /profilo/secondo-fattore/rimuovi schema
+route     stranger  POST /profilo/secondo-fattore/rimuovi schema
+route     anonymous GET  /profilo/chiavi                sign_in
+route     holder    GET  /profilo/chiavi                served
+route     stranger  GET  /profilo/chiavi                served
+route     anonymous POST /profilo/chiavi                sign_in
+route     holder    POST /profilo/chiavi                schema
+route     stranger  POST /profilo/chiavi                schema
+route     anonymous POST /profilo/chiavi/rimuovi        sign_in
+route     holder    POST /profilo/chiavi/rimuovi        schema
+route     stranger  POST /profilo/chiavi/rimuovi        schema
+route     anonymous POST /profilo/password/spegni       sign_in
+route     holder    POST /profilo/password/spegni       schema
+route     stranger  POST /profilo/password/spegni       schema
+route     anonymous POST /profilo/password/accendi      sign_in
+route     holder    POST /profilo/password/accendi      schema
+route     stranger  POST /profilo/password/accendi      schema
+route     anonymous GET  /impostazioni/api              sign_in
+route     holder    GET  /impostazioni/api              served
+route     stranger  GET  /impostazioni/api              served
+route     anonymous POST /impostazioni/api              sign_in
+route     holder    POST /impostazioni/api              schema
+route     stranger  POST /impostazioni/api              schema
+route     anonymous POST /impostazioni/api/revoca       sign_in
+route     holder    POST /impostazioni/api/revoca       schema
+route     stranger  POST /impostazioni/api/revoca       schema
+route     anonymous GET  /api/v1                        session
+route     holder    GET  /api/v1                        session
+route     stranger  GET  /api/v1                        session
+route     anonymous GET  /api/v1/conti                  session
+route     holder    GET  /api/v1/conti                  session
+route     stranger  GET  /api/v1/conti                  session
+route     anonymous GET  /api/v1/movimenti              session
+route     holder    GET  /api/v1/movimenti              session
+route     stranger  GET  /api/v1/movimenti              session
+route     anonymous GET  /api/v1/obiettivi              session
+route     holder    GET  /api/v1/obiettivi              session
+route     stranger  GET  /api/v1/obiettivi              session
+route     anonymous GET  /api/v1/spese                  session
+route     holder    GET  /api/v1/spese                  session
+route     stranger  GET  /api/v1/spese                  session
+route     anonymous GET  /verifica                      served
+route     holder    GET  /verifica                      elsewhere
+route     stranger  GET  /verifica                      elsewhere
+route     anonymous GET  /informativa                   served
+route     holder    GET  /informativa                   served
+route     stranger  GET  /informativa                   served
+route     anonymous GET  /accessibilita                 served
+route     holder    GET  /accessibilita                 served
+route     stranger  GET  /accessibilita                 served
+route     anonymous GET  /termini                       served
+route     holder    GET  /termini                       served
+route     stranger  GET  /termini                       served
+route     anonymous GET  /aiuto                         served
+route     holder    GET  /aiuto                         served
+route     stranger  GET  /aiuto                         served
+route     anonymous GET  /recupero                      served
+route     holder    GET  /recupero                      elsewhere
+route     stranger  GET  /recupero                      elsewhere
+route     anonymous POST /recupero                      schema
+route     holder    POST /recupero                      schema
+route     stranger  POST /recupero                      schema
+route     anonymous GET  /reimposta/:token              served
+route     holder    GET  /reimposta/:token              elsewhere
+route     stranger  GET  /reimposta/:token              elsewhere
+route     anonymous POST /reimposta/:token              schema
+route     holder    POST /reimposta/:token              schema
+route     stranger  POST /reimposta/:token              schema
+route     anonymous POST /innesco                       absent
+route     holder    POST /innesco                       absent
+route     stranger  POST /innesco                       absent
+route     anonymous GET  /registrazione                 served
+route     holder    GET  /registrazione                 served
+route     stranger  GET  /registrazione                 served
+route     anonymous POST /registrazione                 schema
+route     holder    POST /registrazione                 schema
+route     stranger  POST /registrazione                 schema
+route     anonymous GET  /componenti                    sign_in
+route     holder    GET  /componenti                    served
+route     stranger  GET  /componenti                    served
+route     anonymous GET  /impostazioni/membri           sign_in
+route     holder    GET  /impostazioni/membri           served
+route     stranger  GET  /impostazioni/membri           served
+route     anonymous POST /impostazioni/membri/invita    sign_in
+route     holder    POST /impostazioni/membri/invita    schema
+route     stranger  POST /impostazioni/membri/invita    schema
+route     anonymous POST /impostazioni/membri/ritira    sign_in
+route     holder    POST /impostazioni/membri/ritira    schema
+route     stranger  POST /impostazioni/membri/ritira    schema
+route     anonymous POST /impostazioni/membri/ruolo     sign_in
+route     holder    POST /impostazioni/membri/ruolo     schema
+route     stranger  POST /impostazioni/membri/ruolo     schema
+route     anonymous POST /impostazioni/membri/richiesta sign_in
+route     holder    POST /impostazioni/membri/richiesta schema
+route     stranger  POST /impostazioni/membri/richiesta schema
+route     anonymous POST /impostazioni/membri/togli     sign_in
+route     holder    POST /impostazioni/membri/togli     schema
+route     stranger  POST /impostazioni/membri/togli     schema
+route     anonymous POST /impostazioni/membri/osserva   sign_in
+route     holder    POST /impostazioni/membri/osserva   schema
+route     stranger  POST /impostazioni/membri/osserva   schema
+route     anonymous POST /impostazioni/membri/torna     sign_in
+route     holder    POST /impostazioni/membri/torna     schema
+route     stranger  POST /impostazioni/membri/torna     schema
+route     anonymous GET  /impostazioni/conferme          sign_in
+route     holder    GET  /impostazioni/conferme          served
+route     stranger  GET  /impostazioni/conferme          served
+route     anonymous POST /impostazioni/conferme/chiedi   sign_in
+route     holder    POST /impostazioni/conferme/chiedi   schema
+route     stranger  POST /impostazioni/conferme/chiedi   schema
+route     anonymous POST /impostazioni/conferme/concedi  sign_in
+route     holder    POST /impostazioni/conferme/concedi  schema
+route     stranger  POST /impostazioni/conferme/concedi  schema
+route     anonymous POST /impostazioni/conferme/ritira   sign_in
+route     holder    POST /impostazioni/conferme/ritira   schema
+route     stranger  POST /impostazioni/conferme/ritira   schema
+route     anonymous GET  /invito                        gone
+route     holder    GET  /invito                        gone
+route     stranger  GET  /invito                        gone
+route     anonymous POST /invito                        schema
+route     holder    POST /invito                        schema
+route     stranger  POST /invito                        schema
+permission owner    account.read       granted
+permission owner    account.write      granted
+permission owner    accounts.read      granted
+permission owner    accounts.write     granted
+permission owner    approvals.read     granted
+permission owner    approvals.write    granted
+permission owner    export.read        granted
+permission owner    goals.read         granted
+permission owner    goals.write        granted
+permission owner    loans.read         granted
+permission owner    loans.write        granted
+permission owner    members.read       granted
+permission owner    members.write      granted
+permission owner    ownership.write    granted
+permission owner    recurring.read     granted
+permission owner    recurring.write    granted
+permission owner    scenarios.read     granted
+permission owner    scenarios.write    granted
+permission owner    settings.read      granted
+permission owner    settings.write     granted
+permission deputy   account.read       granted
+permission deputy   account.write      granted
+permission deputy   accounts.read      granted
+permission deputy   accounts.write     granted
+permission deputy   approvals.read     granted
+permission deputy   approvals.write    granted
+permission deputy   export.read        granted
+permission deputy   goals.read         granted
+permission deputy   goals.write        granted
+permission deputy   loans.read         granted
+permission deputy   loans.write        granted
+permission deputy   members.read       granted
+permission deputy   members.write      granted
+permission deputy   ownership.write    denied
+permission deputy   recurring.read     granted
+permission deputy   recurring.write    granted
+permission deputy   scenarios.read     granted
+permission deputy   scenarios.write    granted
+permission deputy   settings.read      granted
+permission deputy   settings.write     granted
+permission guest    account.read       granted
+permission guest    account.write      granted
+permission guest    accounts.read      granted
+permission guest    accounts.write     denied
+permission guest    approvals.read     denied
+permission guest    approvals.write    denied
+permission guest    export.read        denied
+permission guest    goals.read         granted
+permission guest    goals.write        denied
+permission guest    loans.read         granted
+permission guest    loans.write        denied
+permission guest    members.read       granted
+permission guest    members.write      denied
+permission guest    ownership.write    denied
+permission guest    recurring.read     granted
+permission guest    recurring.write    denied
+permission guest    scenarios.read     granted
+permission guest    scenarios.write    denied
+permission guest    settings.read      granted
+permission guest    settings.write     denied
+field      owner    movements.notes    visible
+field      deputy   movements.notes    visible
+field      guest    movements.notes    hidden
+field      owner    members.email      visible
+field      deputy   members.email      visible
+field      guest    members.email      hidden

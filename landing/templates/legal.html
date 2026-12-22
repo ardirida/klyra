@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="{{lingua}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{titolo}} - previsioni gratis | {{nome}}</title>
+<meta name="description" content="{{descrizione}}">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="{{canonico}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{nome}}">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="{{canonico}}">
+<meta property="og:title" content="{{titolo}}">
+<meta property="og:description" content="{{descrizione}}">
+<meta property="og:image" content="{{origine}}/assets/img/share-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{immagineAlt}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{titolo}}">
+<meta name="twitter:description" content="{{descrizione}}">
+<meta name="twitter:image" content="{{origine}}/assets/img/share-card.png">
+<meta name="twitter:image:alt" content="{{immagineAlt}}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F1F5F9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#020618">
+<link rel="manifest" href="/site.webmanifest">
+<style>{{cssCritico}}</style>
+<link rel="preload" href="/assets/css/landing.css" as="style" data-lp-foglio>
+<script src="/assets/js/fogli.js" defer></script>
+<noscript><link rel="stylesheet" href="/assets/css/landing.css"></noscript>
+<script>{{temaInLinea}}</script>
+</head>
+<body>
+<div class="v-legale">
+<div class="v-legale-colonna">
+<a class="v-legale-logo" href="/">{{logo}}</a>
+<main>
+<h1 id="titolo-pagina">{{titolo}}</h1>
+<article class="legal__prose" aria-labelledby="titolo-pagina">
+{{contenuto}}
+</article>
+</main>
+</div>
+</div>
+</body>
+</html>

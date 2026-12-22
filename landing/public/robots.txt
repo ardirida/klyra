@@ -1,0 +1,18 @@
+# Le regole per i robot sono una per origine e stanno alla radice, quindi le
+# serve la vetrina anche per conto dell'applicazione, che vive sotto il proprio
+# segmento e non ha niente da far indicizzare: ogni sua pagina richiede una
+# sessione.
+#
+# Il segmento dell'applicazione non si chiude qui, e non è una dimenticanza:
+# ogni sua risposta porta con sé il divieto di indicizzazione, nell'intestazione
+# e nella testa della pagina, e un motore quel divieto lo legge soltanto se può
+# scaricare la pagina. Chiuso qui, il segmento resterebbe indicizzabile come
+# indirizzo nudo, perché la vetrina lo collega da ogni invito all'azione.
+#
+# La mappa del sito si nomina con il proprio indirizzo intero, perché questo
+# file lo legge chi non sa da quale nome lo ha scaricato: un percorso relativo
+# qui dentro non dice a nessun motore dove andare a prenderla.
+User-agent: *
+Allow: /
+
+Sitemap: https://k-lyra.it/sitemap.xml

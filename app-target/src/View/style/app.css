@@ -1,0 +1,11 @@
+/* Il foglio del prodotto: da qui si compila quello servito. */
+@import "tailwindcss" source(none);
+@source "../";
+@source not "./";
+@source not "../partials/critical.css";
+@source "../../../public/assets/js";
+@import "tw-animate-css";
+@import "./caratteri.css";
+@import "./klyra.css";
+@import "./prodotto.css";
+@import "./guscio.css";

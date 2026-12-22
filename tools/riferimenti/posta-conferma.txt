@@ -1,0 +1,11 @@
+Conferma il tuo indirizzo
+
+Ciao Ada Lovelace,
+
+qualcuno ha usato questo indirizzo per creare un conto su Klyra. Se sei stato tu, apri questo collegamento per confermarlo:
+
+https://k-lyra.it/app/verifica?token=a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1
+
+Il collegamento vale per un giorno. Dopo, il conto resta in attesa e la registrazione va rifatta; se nessuno lo conferma entro sette giorni, il conto viene tolto e l'indirizzo torna libero.
+
+Se non sei stato tu, non fare niente: senza questa conferma il conto non si apre, e dopo sette giorni sparisce da solo.

@@ -1,0 +1,48 @@
+/*
+ * La stampa della vetrina: arriva con il suo supporto e non pesa sul percorso iniziale.
+ */
+
+@layer utilities {
+    /*
+     * Su carta compaiono tutte le parti che si rivelano scorrendo, e i collegamenti mostrano l'indirizzo.
+     */
+    @media print {
+        :root {
+            color-scheme: light;
+        }
+
+        .v-barra,
+        .v-menu,
+        .v-menu-velo,
+        .v-tema,
+        .v-piede-tema,
+        .v-cursore-punto,
+        .v-cursore-anello,
+        .v-fondo {
+            display: none !important;
+        }
+
+        .v-sale,
+        .v-parola {
+            opacity: 1 !important;
+            transform: none !important;
+        }
+
+        .v-titolo,
+        .v-blocco-titolo,
+        .v-domanda-titolo {
+            break-after: avoid;
+        }
+
+        .v-piede a[href^="/"]::after,
+        .v-link[href^="/"]::after {
+            content: " (k-lyra.it" attr(href) ")";
+        }
+
+        picture,
+        img {
+            break-inside: avoid;
+            max-inline-size: 100%;
+        }
+    }
+}
